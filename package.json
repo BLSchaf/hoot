@@ -1,0 +1,38 @@
+{
+  "name": "shooting",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scoring-test": "node scripts/scoring-test.ts",
+    "test": "node --test \"tests/*.test.ts\"",
+    "typecheck": "tsc",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "icons": "node scripts/make-icons.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/fredoka": "^6.0.1",
+    "@fontsource-variable/nunito": "^6.0.2",
+    "@techstark/opencv-js": "^5.0.0-release.1",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "echarts": "^6.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jpeg-js": "^0.4.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-build": "^7.4.1",
+    "workbox-window": "^7.4.1"
+  }
+}

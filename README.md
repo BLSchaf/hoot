@@ -1,0 +1,35 @@
+# Hoot – Target Log
+
+Photograph paper targets, let Officer Hoot find and score the holes, and see how your shooting develops.
+Everything runs and stays on your own device.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the app while working on it |
+| `npm run build` | Build the finished app into `dist/` |
+| `npm run preview` | Show the finished app at http://localhost:4173 |
+| `npm test` | Check scoring, hole detection and statistics |
+| `npm run scoring-test` | Score the photos in this folder, check pictures go to `test-output/` |
+| `npm run icons` | Recreate the app icons from `public/icon.svg` |
+
+## Where to find what
+
+| Folder | Content |
+|---|---|
+| `src/scoring` | From photo to score. Start with `analyse.ts`, it lists the steps |
+| `src/scoring/targets.ts` | Ring sizes of all disciplines. A new discipline is a new entry here |
+| `src/scan` | Runs the scoring in the background of the app |
+| `src/data` | Database on the device, backup, CSV export, example data |
+| `src/stats` | Averages, group centre, lost points, filters, chart settings |
+| `src/owl` | Officer Hoot: drawing and what he says |
+| `src/screens` | One file per screen |
+| `src/components` | Building blocks used by the screens |
+
+## The way of a photo
+
+1. `straighten.ts` finds the black circle, then the ring lines, and removes the camera angle.
+2. `findHoles.ts` marks everything that does not look like paper or print, and separates double holes.
+3. Every hole becomes a position in mm from the centre. Only these positions are stored.
+4. `score.ts` turns positions into rings. `stats.ts` turns them into everything else.

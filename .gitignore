@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-output/
+
+# Target photos are private and stay on this computer.
+*.jpg
+*.jpeg
+*.heic
+shooting-backup-*.json
+shooting-shots*.csv
