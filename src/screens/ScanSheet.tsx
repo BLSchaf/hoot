@@ -6,6 +6,7 @@ import { photoQueue } from "../scan/scan.ts";
 import { goTo } from "../router.ts";
 import { Sheet } from "../components/Sheet.tsx";
 import { Icon } from "../components/Icon.tsx";
+import { text } from "../language/language.ts";
 
 interface Props {
   /** Set if the target is added to a certain training. */
@@ -36,20 +37,20 @@ export function ScanSheet({ training, onClose }: Props) {
   };
 
   return (
-    <Sheet title={training ? "Add a target" : "New target"} onClose={onClose}>
+    <Sheet title={training ? text.scan.addTarget : text.scan.newTarget} onClose={onClose}>
       {!training && (
         <div className="field-row">
           <label className="field">
-            <span>Discipline</span>
+            <span>{text.common.discipline}</span>
             <select value={typeId} onChange={(e) => setChosenType(e.target.value)}>
-              {TARGET_TYPES.map((type) => <option key={type.id} value={type.id}>{type.name}</option>)}
+              {TARGET_TYPES.map((type) => <option key={type.id} value={type.id}>{text.disciplines[type.id].name}</option>)}
             </select>
           </label>
           {guns.length > 0 && (
             <label className="field">
-              <span>Gun</span>
+              <span>{text.common.gun}</span>
               <select value={gunId} onChange={(e) => setChosenGun(e.target.value)}>
-                <option value="">Not set</option>
+                <option value="">{text.common.notSet}</option>
                 {guns.map((gun) => <option key={gun.id} value={gun.id}>{gun.name}</option>)}
               </select>
             </label>
@@ -57,17 +58,17 @@ export function ScanSheet({ training, onClose }: Props) {
         </div>
       )}
       <button className="button primary large" onClick={() => camera.current!.click()}>
-        <Icon name="camera" /> Take a photo
+        <Icon name="camera" /> {text.scan.takePhoto}
       </button>
       <div className="button-row">
         <button className="button" onClick={() => gallery.current!.click()}>
-          <Icon name="images" /> Gallery
+          <Icon name="images" /> {text.scan.gallery}
         </button>
         <button className="button" onClick={() => start(null)}>
-          <Icon name="tap" /> By hand
+          <Icon name="tap" /> {text.scan.byHand}
         </button>
       </div>
-      <p className="hint">Best results: something plain and red behind the target, even light, the whole target in the picture.</p>
+      <p className="hint">{text.scan.tip}</p>
       <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={(e) => start(e.target.files)} />
       <input ref={gallery} type="file" accept="image/*" multiple hidden onChange={(e) => start(e.target.files)} />
     </Sheet>

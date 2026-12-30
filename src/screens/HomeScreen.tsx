@@ -12,6 +12,7 @@ import { goTo } from "../router.ts";
 import { Icon } from "../components/Icon.tsx";
 import { ShotsPicture } from "../components/ShotsPicture.tsx";
 import { SettingsSheet } from "./SettingsSheet.tsx";
+import { formatNumber, locale, text } from "../language/language.ts";
 
 const PAGE = 15;
 
@@ -27,8 +28,8 @@ export function HomeScreen({ trainings }: { trainings: TrainingWithTargets[] }) 
   return (
     <>
       <header className="home-header">
-        <h1>Hello{settings.shooterName ? `, ${settings.shooterName}` : ""}!</h1>
-        <button className="icon-button" onClick={() => setShowSettings(true)} aria-label="Settings"><Icon name="settings" /></button>
+        <h1>{text.home.hello(settings.shooterName)}</h1>
+        <button className="icon-button" onClick={() => setShowSettings(true)} aria-label={text.settings.title}><Icon name="settings" /></button>
       </header>
 
       <section className="owl-card">
@@ -36,21 +37,21 @@ export function HomeScreen({ trainings }: { trainings: TrainingWithTargets[] }) 
         <div className="speech">
           <p>{advice.text}</p>
           {advice.action === "backup" && (
-            <button className="button small" onClick={downloadBackup}><Icon name="download" size={18} /> Back up now</button>
+            <button className="button small" onClick={downloadBackup}><Icon name="download" size={18} /> {text.home.backUpNow}</button>
           )}
         </div>
       </section>
 
       {trainings.length === 0 ? (
         <section className="empty">
-          <h2>Your first target</h2>
-          <p>Tap <strong>Scan</strong> and photograph a target. The scores, trainings and charts follow by themselves.</p>
-          <button className="button" onClick={addExamples}>Look around with example data</button>
+          <h2>{text.home.firstTarget}</h2>
+          <p>{text.home.firstTargetHint}</p>
+          <button className="button" onClick={addExamples}>{text.home.lookAround}</button>
         </section>
       ) : (
         <>
           <Records trainings={ownTrainings.length > 0 ? ownTrainings : trainings} />
-          <h2>Trainings</h2>
+          <h2>{text.common.trainings}</h2>
           <ul className="training-list">
             {shown.map((training, i) => {
               const month = monthName(training.date);
@@ -64,7 +65,7 @@ export function HomeScreen({ trainings }: { trainings: TrainingWithTargets[] }) 
             })}
           </ul>
           {trainings.length > visible && (
-            <button className="button" onClick={() => setVisible(visible + PAGE)}>Show older trainings</button>
+            <button className="button" onClick={() => setVisible(visible + PAGE)}>{text.home.showOlder}</button>
           )}
         </>
       )}
@@ -89,9 +90,9 @@ function Records({ trainings }: { trainings: TrainingWithTargets[] }) {
 
   return (
     <section className="records">
-      <div><strong>{thisMonth.length}</strong><span>{thisMonth.length === 1 ? "training" : "trainings"} and {shotsThisMonth} shots this month</span></div>
-      <div><strong>{tens.length ? Math.max(...tens) : "–"}</strong><span>best target with 10 shots</span></div>
-      <div><strong>{Math.max(...averages).toFixed(1)}</strong><span>best training, rings per shot</span></div>
+      <div><strong>{thisMonth.length}</strong><span>{text.home.thisMonth(thisMonth.length, shotsThisMonth)}</span></div>
+      <div><strong>{tens.length ? Math.max(...tens) : "–"}</strong><span>{text.home.bestTarget}</span></div>
+      <div><strong>{formatNumber(Math.max(...averages), 1)}</strong><span>{text.home.bestTraining}</span></div>
     </section>
   );
 }
@@ -99,19 +100,18 @@ function Records({ trainings }: { trainings: TrainingWithTargets[] }) {
 function TrainingRow({ training }: { training: TrainingWithTargets }) {
   const type = targetTypeById(training.targetTypeId);
   const stats = calculateStats(training.targets, type);
-  const count = training.targets.length;
   return (
     <button className="training-row" onClick={() => goTo(`/training/${training.id}`)}>
       <ShotsPicture type={type} shots={training.targets.flatMap((t) => t.shots)} label="" />
       <span className="training-row-text">
         <strong>{formatDay(training.date)}</strong>
-        <span>{type.shortName} · {count} {count === 1 ? "target" : "targets"}{training.isExample && " · example"}</span>
+        <span>{text.disciplines[type.id].short} · {text.common.targets(training.targets.length)}{training.isExample && ` · ${text.home.example}`}</span>
       </span>
-      <span className="training-row-score"><strong>{stats.averageRing.toFixed(1)}</strong><span>per shot</span></span>
+      <span className="training-row-score"><strong>{formatNumber(stats.averageRing, 1)}</strong><span>{text.home.perShot}</span></span>
     </button>
   );
 }
 
 function monthName(day: string): string {
-  return parseDay(day).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  return parseDay(day).toLocaleDateString(locale, { month: "long", year: "numeric" });
 }

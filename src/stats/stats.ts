@@ -1,5 +1,6 @@
 import { scoreShot, type Shot } from "../scoring/score.ts";
 import type { TargetType } from "../scoring/targets.ts";
+import { formatNumber, text } from "../language/language.ts";
 
 /** What a target, a training or a whole month boils down to. */
 export interface Stats {
@@ -106,10 +107,10 @@ function outline(shots: Shot[]): Shot[] {
 export function describeOffset(centre: Shot, toleranceMm: number): string | null {
   const parts: string[] = [];
   if (Math.abs(centre.x) >= toleranceMm) {
-    parts.push(`${Math.abs(centre.x).toFixed(1)} mm ${centre.x > 0 ? "right" : "left"}`);
+    parts.push(`${formatNumber(Math.abs(centre.x), 1)} mm ${centre.x > 0 ? text.offset.right : text.offset.left}`);
   }
   if (Math.abs(centre.y) >= toleranceMm) {
-    parts.push(`${Math.abs(centre.y).toFixed(1)} mm ${centre.y > 0 ? "high" : "low"}`);
+    parts.push(`${formatNumber(Math.abs(centre.y), 1)} mm ${centre.y > 0 ? text.offset.high : text.offset.low}`);
   }
   return parts.length ? parts.join(", ") : null;
 }

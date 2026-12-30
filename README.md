@@ -19,11 +19,12 @@ Everything runs and stays on your own device.
 | Folder | Content |
 |---|---|
 | `src/scoring` | From photo to score. Start with `analyse.ts`, it lists the steps |
-| `src/scoring/targets.ts` | Ring sizes of all disciplines. A new discipline is a new entry here |
+| `src/scoring/targets.ts` | Ring sizes of all disciplines. A new discipline is a new entry here, plus its name in `src/language` |
 | `src/scan` | Runs the scoring in the background of the app |
 | `src/data` | Database on the device, backup, CSV export, example data |
 | `src/stats` | Averages, group centre, lost points, filters, chart settings |
 | `src/owl` | Officer Hoot: drawing and what he says |
+| `src/language` | All texts, one file per language. The app follows the phone, the settings can change it |
 | `src/screens` | One file per screen |
 | `src/components` | Building blocks used by the screens |
 

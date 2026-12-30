@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Icon } from "./Icon.tsx";
+import { text } from "../language/language.ts";
 
 /** A panel that slides up from the bottom. Closes by X, Escape or tapping outside. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
@@ -19,7 +20,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
       <div className="sheet-content">
         <header className="sheet-header">
           <h2>{title}</h2>
-          <button className="icon-button" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
+          <button className="icon-button" onClick={onClose} aria-label={text.common.close}><Icon name="close" /></button>
         </header>
         {children}
       </div>

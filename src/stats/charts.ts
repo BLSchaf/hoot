@@ -1,5 +1,6 @@
 import type { EChartsCoreOption } from "echarts/core";
 import type { ChartColours } from "../components/Chart.tsx";
+import { formatNumber, locale } from "../language/language.ts";
 
 /** Settings that all charts share: calm grid, no decoration, one y-axis. */
 function base(colours: ChartColours, labels: string[], digits: number): EChartsCoreOption {
@@ -13,12 +14,13 @@ function base(colours: ChartColours, labels: string[], digits: number): EChartsC
       axisLabel: { ...text, hideOverlap: true },
     },
     yAxis: {
-      type: "value", splitNumber: 4, splitLine: { lineStyle: { color: colours.grid } }, axisLabel: text,
+      type: "value", splitNumber: 4, splitLine: { lineStyle: { color: colours.grid } },
+      axisLabel: { ...text, formatter: (value: number) => value.toLocaleString(locale) },
     },
     tooltip: {
       trigger: "axis", confine: true, backgroundColor: colours.surface, borderColor: colours.grid,
       textStyle: { ...text, fontSize: 13 }, axisPointer: { lineStyle: { color: colours.text } },
-      valueFormatter: (value: unknown) => (typeof value === "number" ? value.toFixed(digits) : "–"),
+      valueFormatter: (value: unknown) => (typeof value === "number" ? formatNumber(value, digits) : "–"),
     },
   };
 }

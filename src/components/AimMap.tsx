@@ -3,6 +3,7 @@ import type { Shot } from "../scoring/score.ts";
 import type { TargetType } from "../scoring/targets.ts";
 import { pictureWidthMm } from "../scoring/size.ts";
 import { TargetFace } from "./TargetFace.tsx";
+import { text } from "../language/language.ts";
 
 interface Props {
   type: TargetType;
@@ -23,7 +24,7 @@ function DriftMap({ type, centres }: { type: TargetType; centres: Shot[] }) {
   const dot = width * 0.017;
   const last = centres.length - 1;
   return (
-    <svg className="target aim-map" viewBox={`${-width / 2} ${-width / 2} ${width} ${width}`} role="img" aria-label="Path of the group centre over time">
+    <svg className="target aim-map" viewBox={`${-width / 2} ${-width / 2} ${width} ${width}`} role="img" aria-label={text.analysis.driftPicture}>
       <rect x={-width / 2} y={-width / 2} width={width} height={width} fill="var(--target-paper)" />
       <TargetFace type={type} />
       <polyline
@@ -76,7 +77,7 @@ function HeatMap({ type, shots }: { type: TargetType; shots: Shot[] }) {
   }, [shots, type, width]);
 
   return (
-    <div className="heat-map" role="img" aria-label="Heat map of all shots">
+    <div className="heat-map" role="img" aria-label={text.analysis.heatPicture}>
       <canvas ref={canvas} width={160} height={160} />
       {/* Only the ring lines, on top of the heat */}
       <svg viewBox={`${-width / 2} ${-width / 2} ${width} ${width}`}>

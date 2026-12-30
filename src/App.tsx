@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { goTo, useRoute } from "./router.ts";
 import type { TrainingWithTargets } from "./data/types.ts";
 import { useTrainings } from "./data/database.ts";
@@ -8,12 +8,14 @@ import { AnalysisScreen } from "./screens/AnalysisScreen.tsx";
 import { TrainingScreen } from "./screens/TrainingScreen.tsx";
 import { TargetScreen } from "./screens/TargetScreen.tsx";
 import { ScanSheet } from "./screens/ScanSheet.tsx";
+import { currentLanguage, onLanguageChange, text } from "./language/language.ts";
 
 /** Which training the next scan belongs to. "today" = find it by itself. */
 type ScanFor = "today" | TrainingWithTargets | null;
 
 export function App() {
   const route = useRoute();
+  useSyncExternalStore(onLanguageChange, currentLanguage); // draw everything again in the new language
   const trainings = useTrainings();
   const [scanFor, setScanFor] = useState<ScanFor>(null);
   const address = JSON.stringify(route);
@@ -41,13 +43,13 @@ export function App() {
         )}
       </main>
       {!isEditor && (
-        <nav className="bottom-bar" aria-label="Main">
-          <NavButton icon="home" label="Home" path="/" active={route.screen === "home"} />
+        <nav className="bottom-bar" aria-label={text.common.mainMenu}>
+          <NavButton icon="home" label={text.common.home} path="/" active={route.screen === "home"} />
           <button className="scan-button" onClick={() => setScanFor("today")}>
             <Icon name="camera" size={30} />
-            <span>Scan</span>
+            <span>{text.common.scan}</span>
           </button>
-          <NavButton icon="chart" label="Analysis" path="/analysis" active={route.screen === "analysis"} />
+          <NavButton icon="chart" label={text.common.analysis} path="/analysis" active={route.screen === "analysis"} />
         </nav>
       )}
       {scanFor && <ScanSheet training={scanFor === "today" ? null : scanFor} onClose={() => setScanFor(null)} />}

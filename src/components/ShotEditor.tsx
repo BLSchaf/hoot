@@ -3,6 +3,7 @@ import { scoreShot, type Shot } from "../scoring/score.ts";
 import type { TargetType } from "../scoring/targets.ts";
 import { pictureWidthMm } from "../scoring/size.ts";
 import { TargetFace } from "./TargetFace.tsx";
+import { formatNumber, text } from "../language/language.ts";
 
 interface Props {
   type: TargetType;
@@ -122,7 +123,7 @@ export function ShotEditor(props: Props) {
       <svg
         ref={svg} className="target" viewBox={`${-width / 2} ${-width / 2} ${width} ${width}`}
         tabIndex={0} role="application"
-        aria-label={`Target with ${shots.length} shots. Tap to add a shot, drag to move the selected one, arrow keys for fine steps.`}
+        aria-label={text.editor.description(shots.length)}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove}
         onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onKeyDown={onKeyDown}
       >
@@ -133,7 +134,7 @@ export function ShotEditor(props: Props) {
           <svg viewBox={`${chosen.x - loupeWidth / 2} ${-chosen.y - loupeWidth / 2} ${loupeWidth} ${loupeWidth}`}>
             {picture}
           </svg>
-          <strong>{scoreShot(chosen, type).decimal.toFixed(1)}</strong>
+          <strong>{formatNumber(scoreShot(chosen, type).decimal, 1)}</strong>
         </div>
       )}
     </div>

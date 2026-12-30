@@ -2,6 +2,7 @@ import type { TrainingWithTargets } from "../data/types.ts";
 import { toDay } from "../data/database.ts";
 import type { TargetType } from "../scoring/targets.ts";
 import { calculateStats, type Stats } from "./stats.ts";
+import { locale } from "../language/language.ts";
 
 export type Period = "30d" | "3m" | "1y" | "all" | "custom";
 export type GroupBy = "training" | "week" | "month";
@@ -102,14 +103,14 @@ export function parseDay(day: string): Date {
 }
 
 export function formatDay(day: string, withYear = false): string {
-  return parseDay(day).toLocaleDateString("en-GB", {
+  return parseDay(day).toLocaleDateString(locale, {
     day: "numeric", month: "short", ...(withYear && { year: "numeric" }),
   });
 }
 
 /** "Oct ’26" – the apostrophe shows that 26 is the year, not a day. */
 function formatMonth(date: Date): string {
-  const month = date.toLocaleDateString("en-GB", { month: "short" });
+  const month = date.toLocaleDateString(locale, { month: "short" });
   return `${month} ’${String(date.getFullYear()).slice(2)}`;
 }
 

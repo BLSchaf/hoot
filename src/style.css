@@ -103,6 +103,7 @@ textarea { resize: vertical; }
   color: var(--ink-2); white-space: nowrap;
 }
 .segmented button[aria-pressed="true"] { background: var(--card); color: var(--ink); }
+@media (max-width: 360px) { .segmented button { font-size: .84rem; padding: 4px 2px; } }
 
 /* ---------- Bottom bar ---------- */
 .bottom-bar {
@@ -238,7 +239,7 @@ textarea { resize: vertical; }
 .charts { display: grid; gap: 16px; }
 .charts > * { min-width: 0; }
 .headline { display: grid; gap: 4px; padding: 0 6px; }
-.chart-card { display: grid; gap: 8px; align-content: start; padding: 16px; }
+.chart-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; padding: 16px; }
 .chart-card header { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
 .chart { height: 230px; }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: .88rem; color: var(--ink-2); }

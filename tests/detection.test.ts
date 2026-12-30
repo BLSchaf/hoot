@@ -59,7 +59,7 @@ function photograph(paper: Mat): Mat {
 }
 
 for (const target of TARGET_TYPES) {
-  test(`finds every hole on a drawn target: ${target.name}`, () => {
+  test(`finds every hole on a drawn target: ${target.id}`, () => {
     const outer = target.ringDiametersMm[1] / 2;
     const shots = [
       [0.12, 0.08], [-0.35, 0.3], [0.5, -0.45], [0.05, 0.75], [-0.62, -0.28], [0.3, 0.42],
@@ -72,7 +72,7 @@ for (const target of TARGET_TYPES) {
       const error = Math.min(...holes.map((h) => Math.hypot(h.x - shot.x, h.y - shot.y)));
       // A quarter of a hole is accurate enough to start correcting by hand.
       assert.ok(error < target.calibreMm / 4, `off by ${error.toFixed(2)} mm`);
-      console.log(`  ${target.shortName}: off by ${error.toFixed(2)} mm`);
+      console.log(`  ${target.id}: off by ${error.toFixed(2)} mm`);
     }
   });
 }
@@ -80,5 +80,5 @@ for (const target of TARGET_TYPES) {
 test("refuses a target of another discipline", () => {
   const [airPistol, , , rifle100m] = TARGET_TYPES;
   const photo = photograph(drawPaper(airPistol, []));
-  assert.throws(() => analysePhoto(photo, rifle100m), /do not match/);
+  assert.throws(() => analysePhoto(photo, rifle100m), /wrongDiscipline/);
 });

@@ -1,5 +1,6 @@
 import { cv, type Mat } from "./opencv.ts";
 import type { TargetType } from "./targets.ts";
+import { ScanError } from "./problem.ts";
 import { pictureWidthMm } from "./size.ts";
 import {
   applyHomography, fitCircles, multiply, radiusError, rotation,
@@ -42,7 +43,7 @@ export function straightenTarget(photo: Mat, target: TargetType): StraightTarget
     const image = warp(photo, photoToMm, sizePx, pixelsPerMm);
     points = findRingPoints(image, sizePx, pixelsPerMm, target, upToRadius, searchMm);
     image.delete();
-    if (points.length < 40) throw new Error("Could not find the ring lines of the target.");
+    if (points.length < 40) throw new ScanError("noRingLines");
     const correction = fitCircles(points);
     photoToMm = multiply(correction, photoToMm);
     points = points.map((p) => ({ ...p, ...applyHomography(correction, p) }));
@@ -56,7 +57,7 @@ export function straightenTarget(photo: Mat, target: TargetType): StraightTarget
   improve(outermostRadius, ringStep * 0.125);
 
   const ringMatch = shareOnRings(points, target, ringStep);
-  if (ringMatch < MIN_RING_MATCH) throw new Error("The rings do not match this discipline.");
+  if (ringMatch < MIN_RING_MATCH) throw new ScanError("wrongDiscipline");
 
   // 3. Rotation: circles do not tell us where "up" is, the printed numbers do.
   const unrotated = warp(photo, photoToMm, sizePx, pixelsPerMm);
@@ -125,7 +126,7 @@ function findBlackCircle(photo: Mat) {
   }
   gray.delete();
   dark.delete();
-  if (!best) throw new Error("Could not find the black circle of the target.");
+  if (!best) throw new ScanError("noBlackCircle");
   return best.ellipse;
 }
 

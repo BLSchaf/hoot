@@ -1,4 +1,5 @@
 import type { Shot } from "../scoring/score.ts";
+import { ScanError, type ScanProblem } from "../scoring/problem.ts";
 
 export interface ScanRequest {
   picture: ImageData;
@@ -14,7 +15,7 @@ export interface ScanResult {
 export type ScanAnswer =
   | { ok: true; ready: true }
   | ({ ok: true; ready?: undefined } & ScanResult)
-  | { ok: false; reason: string };
+  | { ok: false; problem: ScanProblem };
 
 /** Bigger photos do not improve the result, they only take longer. */
 const LONGEST_SIDE_PX = 2000;
@@ -27,10 +28,10 @@ export async function scanPhoto(file: Blob, targetTypeId: string): Promise<ScanR
   try {
     return await new Promise<ScanResult>((resolve, reject) => {
       worker.onmessage = ({ data }: MessageEvent<ScanAnswer>) => {
-        if (!data.ok) reject(new Error(data.reason));
+        if (!data.ok) reject(new ScanError(data.problem));
         else if (!data.ready) resolve(data);
       };
-      worker.onerror = () => reject(new Error("The analysis stopped unexpectedly."));
+      worker.onerror = () => reject(new ScanError("stopped"));
       worker.postMessage({ picture, targetTypeId } satisfies ScanRequest);
     });
   } finally {
@@ -42,14 +43,14 @@ function startWorker(): Promise<Worker> {
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
     worker.onmessage = () => resolve(worker); // the "ready" message
-    worker.onerror = () => reject(new Error("The analysis could not be started."));
+    worker.onerror = () => reject(new ScanError("stopped"));
   });
 }
 
 async function readPicture(file: Blob): Promise<ImageData> {
   // "from-image" respects how the phone was held.
   const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" }).catch(() => {
-    throw new Error("This picture format cannot be read. Please use a JPEG or PNG.");
+    throw new ScanError("unreadablePicture");
   });
   const scale = Math.min(1, LONGEST_SIDE_PX / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");

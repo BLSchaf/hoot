@@ -2,6 +2,7 @@ import { changeSettings, db, loadTrainings } from "./database.ts";
 import type { Gun, Target, Training } from "./types.ts";
 import { scoreShot } from "../scoring/score.ts";
 import { targetTypeById } from "../scoring/targets.ts";
+import { text } from "../language/language.ts";
 
 interface BackupFile {
   app: "shooting-log";
@@ -31,9 +32,9 @@ export async function restoreBackup(file: Blob): Promise<number> {
   try {
     backup = JSON.parse(await file.text());
   } catch {
-    throw new Error("This file is not a backup.");
+    throw new Error(text.settings.notABackup);
   }
-  if (backup?.app !== "shooting-log") throw new Error("This file is not a backup of this app.");
+  if (backup?.app !== "shooting-log") throw new Error(text.settings.otherApp);
 
   const targets = await Promise.all(
     backup.targets.map(async (t) => ({ ...t, photo: t.photo ? await textToBlob(t.photo) : null })),
@@ -55,24 +56,27 @@ export async function createCsv(): Promise<Blob> {
   const separator = usesComma ? ";" : ",";
   const number = (n: number, digits: number) =>
     usesComma ? n.toFixed(digits).replace(".", ",") : n.toFixed(digits);
-  const text = (s: string) => {
+  const quoted = (s: string) => {
     // A leading = + - @ would be run as a formula by Excel.
     const safe = /^[=+\-@]/.test(s) ? `'${s}` : s;
     return `"${safe.replaceAll('"', '""')}"`;
   };
 
+  const names = text.csv;
   const lines = [
-    ["date", "discipline", "gun", "target", "number", "ring", "decimal", "inner_ten", "x_mm", "y_mm", "notes"]
-      .join(separator),
+    [
+      names.date, names.discipline, names.gun, names.target, names.number, names.ring,
+      names.decimal, names.innerTen, names.x, names.y, names.notes,
+    ].join(separator),
   ];
   for (const training of (await loadTrainings()).reverse()) {
     const type = targetTypeById(training.targetTypeId);
     training.targets.forEach((target, i) => {
       const start = [
-        training.date, text(type.name), text(guns.get(training.gunId ?? "") ?? ""),
-        i + 1, text(target.serialNumber),
+        training.date, quoted(text.disciplines[type.id].name), quoted(guns.get(training.gunId ?? "") ?? ""),
+        i + 1, quoted(target.serialNumber),
       ];
-      const notes = text(training.notes);
+      const notes = quoted(training.notes);
       for (const shot of target.shots) {
         const score = scoreShot(shot, type);
         lines.push([
@@ -114,6 +118,6 @@ function blobToText(blob: Blob): Promise<string> {
 
 async function textToBlob(dataUrl: string): Promise<Blob> {
   // Only accept embedded pictures, never a link to somewhere else.
-  if (!dataUrl.startsWith("data:image/")) throw new Error("The backup contains a broken photo.");
+  if (!dataUrl.startsWith("data:image/")) throw new Error(text.settings.brokenPhoto);
   return (await fetch(dataUrl)).blob();
 }

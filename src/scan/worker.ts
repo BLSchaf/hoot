@@ -5,6 +5,7 @@
 import { cv } from "../scoring/opencv.ts";
 import { analysePhoto } from "../scoring/analyse.ts";
 import { targetTypeById } from "../scoring/targets.ts";
+import { ScanError } from "../scoring/problem.ts";
 import type { ScanRequest, ScanAnswer } from "./scan.ts";
 
 const answer = (message: ScanAnswer) => postMessage(message);
@@ -28,7 +29,8 @@ onmessage = async ({ data }: MessageEvent<ScanRequest>) => {
     straight.image.delete();
     answer({ ok: true, shots: holes.map(({ x, y }) => ({ x, y })), photo: straightPhoto });
   } catch (error) {
-    answer({ ok: false, reason: error instanceof Error ? error.message : String(error) });
+    if (!(error instanceof ScanError)) console.error(error);
+    answer({ ok: false, problem: error instanceof ScanError ? error.problem : "stopped" });
   }
 };
 

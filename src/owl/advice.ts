@@ -2,6 +2,7 @@ import type { Settings, TrainingWithTargets } from "../data/types.ts";
 import { targetTypeById, type TargetType } from "../scoring/targets.ts";
 import { calculateStats, describeOffset, type Stats } from "../stats/stats.ts";
 import type { OwlMood } from "./Owl.tsx";
+import { formatNumber, text } from "../language/language.ts";
 
 export interface Advice {
   mood: OwlMood;
@@ -16,13 +17,13 @@ export function homeAdvice(trainings: TrainingWithTargets[], settings: Settings)
   if (real.length === 0) {
     return {
       mood: "happy",
-      text: "Hoot! I'm Officer Hoot. Show me a target and I'll investigate every single hole.",
+      text: text.owl.welcome,
     };
   }
   if (needsBackup(real, settings)) {
     return {
       mood: "worried",
-      text: "Your trainings exist only on this device. Let's secure the evidence with a backup!",
+      text: text.owl.backup,
       action: "backup",
     };
   }
@@ -45,24 +46,24 @@ function needsBackup(real: TrainingWithTargets[], settings: Settings): boolean {
 export function groupAdvice(stats: Stats, type: TargetType): Advice {
   const hits = stats.shotCount - stats.misses;
   if (hits < 5) {
-    return { mood: "think", text: "A few more shots and I can tell you where your points are hiding." };
+    return { mood: "think", text: text.owl.tooFewShots };
   }
   const offset = clearOffset(stats, type);
   if (offset && stats.lostToAim >= stats.lostToSpread * 0.5) {
     return {
       mood: "think",
-      text: `Case solved: your group sits ${offset}. Moving it to the centre is worth ${stats.lostToAim.toFixed(1)} rings per shot.`,
+      text: text.owl.aim(offset, formatNumber(stats.lostToAim, 1)),
     };
   }
   if (offset) {
     return {
       mood: "happy",
-      text: `Your group sits ${offset}, but most points go to spread (${stats.lostToSpread.toFixed(1)} per shot). Steady hold first, sights second.`,
+      text: text.owl.aimButSpread(offset, formatNumber(stats.lostToSpread, 1)),
     };
   }
   return {
     mood: "happy",
-    text: `${hits} shots and no clear aiming error. Leave the sights alone: ${stats.lostToSpread.toFixed(1)} rings per shot go to spread.`,
+    text: text.owl.spread(hits, formatNumber(stats.lostToSpread, 1)),
   };
 }
 
@@ -77,9 +78,9 @@ export function clearOffset(stats: Stats, type: TargetType): string | null {
 
 /** Shown after a target was saved. */
 export function savedMessage(stats: Stats, isBest: boolean): Advice {
-  if (isBest) return { mood: "cheer", text: "New personal best! I'm writing that in the official report." };
-  if (stats.averageRing >= 9) return { mood: "cheer", text: "Sharp eyes! Almost owl-like." };
-  if (stats.innerTens > 0) return { mood: "cheer", text: "I spotted an inner ten in there. Hoot hoot!" };
-  if (stats.averageRing >= 7) return { mood: "cheer", text: "Solid work, partner. The paper confessed everything." };
-  return { mood: "happy", text: "Filed and stamped. Every target teaches us something." };
+  if (isBest) return { mood: "cheer", text: text.owl.personalBest };
+  if (stats.averageRing >= 9) return { mood: "cheer", text: text.owl.great };
+  if (stats.innerTens > 0) return { mood: "cheer", text: text.owl.innerTen };
+  if (stats.averageRing >= 7) return { mood: "cheer", text: text.owl.good };
+  return { mood: "happy", text: text.owl.saved };
 }

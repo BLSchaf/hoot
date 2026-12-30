@@ -4,6 +4,7 @@ import { BarChart, LineChart } from "echarts/charts";
 import { GridComponent, MarkLineComponent, TooltipComponent } from "echarts/components";
 import { SVGRenderer } from "echarts/renderers";
 import { Icon } from "./Icon.tsx";
+import { text } from "../language/language.ts";
 
 // Only the parts of ECharts that we need, to keep the app small.
 use([BarChart, LineChart, GridComponent, MarkLineComponent, TooltipComponent, SVGRenderer]);
@@ -58,7 +59,7 @@ export function ChartCard({ title, hint, legend, options, table, children }: Pro
         <h3>{title}</h3>
         <button
           className="icon-button small" aria-pressed={asTable} onClick={() => setAsTable(!asTable)}
-          aria-label={asTable ? "Show as chart" : "Show as table"}
+          aria-label={asTable ? text.analysis.showAsChart : text.analysis.showAsTable}
         >
           <Icon name={asTable ? "chart" : "table"} size={20} />
         </button>
