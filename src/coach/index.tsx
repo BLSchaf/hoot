@@ -89,17 +89,21 @@ export function CoachTraining({ training }: { training: TrainingWithTargets }) {
 }
 
 /** For the analysis: the lead of the chosen period, called shots, effect of each focus. */
-export function CoachAnalysis({ trainings, type }: { trainings: TrainingWithTargets[]; type: TargetType }) {
+export function CoachAnalysis({ trainings, type, single, all }: {
+  trainings: TrainingWithTargets[]; type: TargetType;
+  /** Set if only one training is shown. The lead then also uses the ones before it, as on its own page. */
+  single: TrainingWithTargets | null; all: TrainingWithTargets[];
+}) {
   const { isOn } = useMemory();
   if (!isOn) return null;
-  const hasLead = investigate(trainings.map(hitsOf), type).length > 0;
-  const focuses = [...new Set(trainings.map((t) => t.focus))].filter((focus) => nameOf(focus) !== null);
+  const hasLead = investigate((single ? recentTrainings(single, all) : trainings).map(hitsOf), type).length > 0;
+  const focuses = single ? [] : [...new Set(trainings.map((t) => t.focus))].filter((focus) => nameOf(focus) !== null);
   return (
     <>
       {hasLead && (
         <section className="owl-card compact">
           <Owl mood="think" size={84} />
-          <div className="speech"><CoachHint trainings={trainings} type={type} /></div>
+          <div className="speech"><CoachHint trainings={single ? all : trainings} type={type} training={single ?? undefined} /></div>
         </section>
       )}
       <CalledAndHit trainings={trainings} type={type} />

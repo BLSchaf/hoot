@@ -124,13 +124,13 @@ export const en: CoachTexts = {
     }),
     followThrough: () => ({
       title: "Lowered too early",
-      why: "If you relax or look at the hit while shooting, the muzzle already drops.",
+      why: "After the trigger breaks, the pellet stays in the barrel for a moment. If you relax by then, the shot goes down too.",
       example: "Stay on target for two seconds after the shot. The hole won’t run away.",
     }),
     breathing: () => ({
       title: "Breathing while aiming",
       why: "Every breath lifts and lowers the gun, so the shots spread up and down.",
-      example: "Breathe out, pause, shoot. No air left? Lower the gun and start again.",
+      example: "Breathe out, hold, shoot. Running out of air? Lower the gun and start again.",
     }),
     tired: () => ({
       title: "Arm and shoulder are tired",
@@ -227,7 +227,7 @@ export const en: CoachTexts = {
     },
     followThrough: {
       title: "Follow through",
-      goal: "Keeps the gun still until the pellet is out.",
+      goal: "Keeps the gun still until the pellet is out, and shows you where the shot went.",
       steps: [
         "Shoot and keep aiming for 2 seconds as if nothing had happened.",
         "Remember where the front sight was at the moment of the shot.",
@@ -235,7 +235,7 @@ export const en: CoachTexts = {
         "Do 6 groups of 5 shots, then 20 shots as a check.",
       ],
       example: "Count “twenty-one, twenty-two”, then land. Owls don’t brake in mid-air either.",
-      basis: "Teaching material for air rifle. The principle is the same for pistols.",
+      basis: "Teaching material for pistol and rifle. Once the pellet has left the barrel you can’t steer it any more. The 2 seconds make sure that you don’t relax too soon.",
     },
     frontSight: {
       title: "Watch the sights",
@@ -297,6 +297,19 @@ export const en: CoachTexts = {
       example: "Lowered five times and not one bad shot? Excellent police work.",
       basis: "Teaching material names about 4 to 8 seconds for the trigger pull. In one pistol study, 2 to 3 seconds of viewing were enough for the best result.",
     },
+    breathing: {
+      title: "Double breath",
+      goal: "Your breath lifts and lowers the arm, and at the shot everything is still.",
+      steps: [
+        "Breathe deeply into your belly and raise the gun above the target.",
+        "Breathe out normally and lower it to the top edge of the target. Wait briefly.",
+        "Take one more shallow breath and let it out slowly while the gun sinks into your holding area.",
+        "Hold your breath, shoot within 1 to 4 seconds and stay on target for 2 seconds. Do it 10 times without a shot, then 10 times with one.",
+        "Then breathe strongly 2 to 3 times. Rifle: 3 calm breaths, each one shallower, then pause and shoot.",
+      ],
+      example: "If you feel short of air, the pause was already too long. Lower the gun before that.",
+      basis: "Teaching material from Bavaria and Baden-Württemberg. The pause should last 10 seconds at most. In a small study with 20 air pistol shooters, 4 weeks of training the breathing muscles with a device also helped. It did not test this sequence.",
+    },
     callShots: {
       title: "Call your shots",
       goal: "Trains you to feel the shot before you see the hole.",
@@ -307,7 +320,7 @@ export const en: CoachTexts = {
         "After the last shot, scan the target and compare.",
       ],
       example: "You say ten, the paper says seven on the right? Then something happened that you didn’t see.",
-      basis: "Coaching practice from a US shooting magazine. I found no study that measured the effect.",
+      basis: "Teaching material from Bavaria and coaching practice from the USA. I found no study that measured the effect.",
     },
   },
   hint: {
@@ -372,5 +385,5 @@ export const en: CoachTexts = {
   },
   back: "Back",
   steps: "How to do it", goal: "What for?", basis: "What I base this on",
-  safety: "Safety first: only at the range, gun unloaded and checked, barrel always towards the target.",
+  safety: "When practising without a shot: only at the range, gun unloaded and checked, barrel always towards the target.",
 };

@@ -15,7 +15,7 @@ export type CauseId =
 
 export type ExerciseId =
   | "coin" | "fingerTest" | "whiteTarget" | "followThrough" | "frontSight" | "zeroPosition" | "regrip" | "hold"
-  | "lower" | "callShots";
+  | "lower" | "breathing" | "callShots";
 
 export type SourceId = keyof typeof SOURCES;
 
@@ -30,6 +30,11 @@ export const SOURCES = {
   masud: { title: "Coach Masud: Trigger Isolation Drills (2026)", url: "https://pistolcoachmasud.blogspot.com/2026/05/airpistol-trigger-isolation-drills.html" },
   fingerRifle: { title: "AccurateShooter: Finger Position on the Trigger (2017)", url: "https://bulletin.accurateshooter.com/2017/01/shooting-skills-proper-finger-positioning-on-trigger/" },
   ssusa: { title: "Shooting Sports USA: Calling Your Shots (2021)", url: "https://www.ssusa.org/articles/2021/10/18/accurately-calling-your-shots" },
+  aeply: { title: "Jan-Erik Aeply, Landestrainer im BSSB (Bayern): Technik-Leitbild (2005)", url: "http://www.sg-niederndorf.at/wp-content/uploads/2017/01/Technik_Leitbild_Praez_15_02_05.pdf" },
+  gauNab: { title: "Gau NAB: Trainingsheft Pistole", url: "https://www.gau-nab.de/(S(nnr022z0zpu5k1bdvgrlfsjs))/c/infos/Dokumente/Schulungsunterlagen/Pistole/Trainingsheft/TraiHeft.pdf" },
+  llzbw: { title: "Landesleistungszentrum Baden-Württemberg: Technikelement Atmung", url: "https://llzbw.de/wp-content/uploads/downloads/2014/01/Atmung.pdf" },
+  gemsberg: { title: "SV Ghemgesberg: Trainingsprogramm Luftpistole (2020)", url: "https://ghemgesberg.de/wp-content/uploads/2020/09/Training-LP_2020.pdf" },
+  aydin: { title: "Aydın et al. (2026), air pistol", url: "https://doi.org/10.1186/s13102-026-01715-8" },
   meta2024: { title: "Sundaram et al. (2024), 22 studies", url: "https://doi.org/10.1177/17479541241245356" },
   laaksonen: { title: "Laaksonen et al. (2011), biathlon", url: "https://doi.org/10.1080/16506073.2011.616217" },
   goonetilleke: { title: "Goonetilleke et al. (2009), pistol", url: "https://doi.org/10.1016/j.apergo.2008.09.005" },
@@ -39,14 +44,15 @@ export const SOURCES = {
 export const EXERCISES: Record<ExerciseId, SourceId[]> = {
   coin: ["masud", "meta2024"],
   fingerTest: ["georgi", "konrad", "fingerRifle"],
-  whiteTarget: ["oesb"],
-  followThrough: ["konrad"],
+  whiteTarget: ["oesb", "gemsberg"],
+  followThrough: ["gauNab", "aeply", "konrad"],
   frontSight: ["solodovnikov", "meta2024"],
   zeroPosition: ["konrad", "lueneburg"],
   regrip: ["konrad", "canada"],
   hold: ["oesb", "laaksonen", "meta2024"],
-  lower: ["solodovnikov", "goonetilleke"],
-  callShots: ["ssusa"],
+  lower: ["aeply", "solodovnikov", "goonetilleke"],
+  breathing: ["aeply", "gauNab", "llzbw", "aydin"],
+  callShots: ["gauNab", "gemsberg", "ssusa"],
 };
 export const EXERCISE_IDS = Object.keys(EXERCISES) as ExerciseId[];
 
@@ -65,7 +71,7 @@ const PISTOL: Record<Pattern, Case> = {
   highRight: { causes: ["wristLoose", "heel", "thumb"], exercises: ["regrip", "coin"] },
   highLeft: { causes: ["pullBack", "elbow"], exercises: ["followThrough", "hold"] },
   tightOff: { causes: ["sights", "zeroPosition"], exercises: ["zeroPosition"] },
-  vertical: { causes: ["breathing", "tired"], exercises: ["lower", "hold"] },
+  vertical: { causes: ["breathing", "tired"], exercises: ["breathing", "lower", "hold"] },
   horizontal: { causes: ["stance", "gripChanges"], exercises: ["zeroPosition", "regrip"] },
   rising: { causes: ["wristLoose", "jerk"], exercises: ["coin", "regrip"] },
   falling: { causes: ["wristLoose", "elbow"], exercises: ["hold", "regrip"] },
@@ -79,7 +85,7 @@ const RIFLE: Record<Pattern, Case> = {
   high: { causes: ["zeroPosition", "sights", "breathing"], exercises: ["zeroPosition", "lower"] },
   low: { causes: ["zeroPosition", "followThrough", "sights"], exercises: ["zeroPosition", "followThrough"] },
   tightOff: { causes: ["sights", "zeroPosition"], exercises: ["zeroPosition"] },
-  vertical: { causes: ["zeroPosition", "breathing"], exercises: ["zeroPosition", "lower"] },
+  vertical: { causes: ["zeroPosition", "breathing"], exercises: ["zeroPosition", "breathing"] },
   horizontal: { causes: ["eyeCentre", "zeroPosition"], exercises: ["frontSight", "zeroPosition"] },
   rising: { causes: ["hipTwist"], exercises: ["zeroPosition", "hold"] },
   falling: { causes: ["shoulderSway"], exercises: ["zeroPosition", "hold"] },

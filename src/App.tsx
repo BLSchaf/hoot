@@ -31,7 +31,7 @@ export function App() {
     <>
       <main className={`screen screen-${route.screen}`}>
         {route.screen === "home" && <HomeScreen trainings={trainings} />}
-        {route.screen === "analysis" && <AnalysisScreen trainings={trainings} />}
+        {route.screen === "analysis" && <AnalysisScreen trainings={trainings} trainingId={route.trainingId} />}
         {route.screen === "training" && (
           <TrainingScreen
             key={route.id} training={trainings.find((t) => t.id === route.id)} trainings={trainings}

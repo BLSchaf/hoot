@@ -56,6 +56,9 @@ export function TrainingScreen({ training, trainings, onAddTarget }: Props) {
             <div><dt>{text.training.meanRadius}</dt><dd>{formatNumber(stats.meanRadiusMm, 1)} mm</dd></div>
             <div><dt>{text.training.widestShots}</dt><dd>{formatNumber(stats.extremeSpreadMm, 1)} mm</dd></div>
           </dl>
+          <button className="button" onClick={() => goTo(`/analysis?training=${training.id}`)}>
+            <Icon name="chart" size={20} /> {text.training.analyse}
+          </button>
         </section>
         <div>
           <section className="owl-card compact">

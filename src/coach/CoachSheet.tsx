@@ -176,7 +176,7 @@ function offsetWords(finding: Finding, shots: Shot[]): string | null {
   return describeOffset(centre, finding.offsetMm / 3);
 }
 
-const WITHOUT_SHOT: ExerciseId[] = ["coin", "frontSight", "zeroPosition", "hold"];
+const WITHOUT_SHOT: ExerciseId[] = ["coin", "frontSight", "zeroPosition", "hold", "breathing"];
 
 function ExercisePage({ id, training, onClose }: { id: ExerciseId; training?: TrainingWithTargets; onClose: () => void }) {
   const words = coachText();

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { calculateStats, describeOffset } from "../src/stats/stats.ts";
-import { applyFilter, monthlyActivity, periodRange, toBuckets, trend, type Filter } from "../src/stats/filter.ts";
+import { applyFilter, monthlyActivity, periodRange, targetBuckets, toBuckets, trend, type Filter } from "../src/stats/filter.ts";
 import { AIR_PISTOL_10M as TYPE } from "../src/scoring/targets.ts";
 import type { TrainingWithTargets } from "../src/data/types.ts";
 
@@ -88,4 +88,18 @@ test("months without training appear as zero", () => {
 test("the trend compares the later half with the earlier half", () => {
   assert.equal(trend([1, 1, 3, 3]), 2);
   assert.equal(trend([1, 2]), null);
+});
+
+test("a single training ignores the other filters and gives one point per target", () => {
+  const one = { ...training("2020-01-01", "a"), id: "one" };
+  one.targets = [one.targets[0], one.targets[0]];
+  const found = applyFilter([one, training("2026-01-02")], { ...filter, period: "30d", gunId: "b", trainingId: "one" });
+  assert.deepEqual(found, [one]);
+  assert.equal(targetBuckets(one, TYPE).length, 2);
+});
+
+test("every point knows how much it is based on", () => {
+  const [week] = toBuckets([training("2026-12-28"), training("2026-12-29")], "week", TYPE);
+  assert.equal(week.trainings, 2);
+  assert.equal(week.targets, 2);
 });

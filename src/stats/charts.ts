@@ -2,8 +2,15 @@ import type { EChartsCoreOption } from "echarts/core";
 import type { ChartColours } from "../components/Chart.tsx";
 import { formatNumber, locale } from "../language/language.ts";
 
+interface TooltipLine {
+  dataIndex: number;
+  marker: string;
+  seriesName: string;
+  value: number;
+}
+
 /** Settings that all charts share: calm grid, no decoration, one y-axis. */
-function base(colours: ChartColours, labels: string[], digits: number): EChartsCoreOption {
+function base(colours: ChartColours, labels: string[], digits: number, notes?: string[]): EChartsCoreOption {
   const text = { color: colours.text, fontFamily: "Nunito Variable, sans-serif", fontSize: 12 };
   return {
     animationDuration: 500,
@@ -20,9 +27,23 @@ function base(colours: ChartColours, labels: string[], digits: number): EChartsC
     tooltip: {
       trigger: "axis", confine: true, backgroundColor: colours.surface, borderColor: colours.grid,
       textStyle: { ...text, fontSize: 13 }, axisPointer: { lineStyle: { color: colours.text } },
-      valueFormatter: (value: unknown) => (typeof value === "number" ? formatNumber(value, digits) : "–"),
+      // All parts come from our own texts and numbers, nothing the user typed.
+      formatter: (lines: TooltipLine[]) => {
+        const index = lines[0].dataIndex;
+        return [
+          `<b>${labels[index]}</b>`,
+          ...lines.map((l) => `${l.marker}${l.seriesName}: <b>${formatNumber(l.value, digits)}</b>`),
+          ...(notes ? [`<small>${notes[index]}</small>`] : []),
+        ].join("<br>");
+      },
     },
   };
+}
+
+/** notes: one line per point that says what it is based on. */
+interface Extras {
+  digits?: number;
+  notes?: string[];
 }
 
 interface Series {
@@ -31,9 +52,9 @@ interface Series {
 }
 
 export function lineOptions(
-  colours: ChartColours, labels: string[], series: Series[], { digits = 1, zeroLine = false } = {},
+  colours: ChartColours, labels: string[], series: Series[], { digits = 1, zeroLine = false, notes }: Extras & { zeroLine?: boolean } = {},
 ): EChartsCoreOption {
-  const options = base(colours, labels, digits);
+  const options = base(colours, labels, digits, notes);
   return {
     ...options,
     // The scale follows the data: small changes are what matters here.
@@ -56,10 +77,10 @@ export function lineOptions(
 }
 
 export function barOptions(
-  colours: ChartColours, labels: string[], series: Series[], { digits = 0, stacked = false } = {},
+  colours: ChartColours, labels: string[], series: Series[], { digits = 0, stacked = false, notes }: Extras & { stacked?: boolean } = {},
 ): EChartsCoreOption {
   return {
-    ...base(colours, labels, digits),
+    ...base(colours, labels, digits, notes),
     series: series.map(({ name, values }, i) => {
       const isTop = !stacked || i === series.length - 1;
       return {

@@ -2,7 +2,7 @@ import type { TrainingWithTargets } from "../data/types.ts";
 import { toDay } from "../data/database.ts";
 import type { TargetType } from "../scoring/targets.ts";
 import { calculateStats, type Stats } from "./stats.ts";
-import { locale } from "../language/language.ts";
+import { locale, text } from "../language/language.ts";
 
 export type Period = "30d" | "3m" | "1y" | "all" | "custom";
 export type GroupBy = "training" | "week" | "month";
@@ -16,6 +16,8 @@ export interface Filter {
   from: string;
   to: string;
   groupBy: GroupBy;
+  /** Set to look at one training only. All other choices are ignored then. */
+  trainingId?: string | null;
 }
 
 /** First and last day of the period. null = no limit. */
@@ -36,6 +38,7 @@ export function periodRange(filter: Filter, today = new Date()): { from: string 
 
 /** The matching trainings, oldest first, as charts need them. */
 export function applyFilter(trainings: TrainingWithTargets[], filter: Filter): TrainingWithTargets[] {
+  if (filter.trainingId) return trainings.filter((t) => t.id === filter.trainingId && t.targets.length > 0);
   const { from, to } = periodRange(filter);
   return trainings
     .filter((t) => t.targetTypeId === filter.targetTypeId)
@@ -45,11 +48,12 @@ export function applyFilter(trainings: TrainingWithTargets[], filter: Filter): T
     .sort((a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt);
 }
 
-/** One point in a chart: a training, a week or a month. */
+/** One point in a chart: a target, a training, a week or a month. */
 export interface Bucket {
   key: string;
   label: string;
   trainings: number;
+  targets: number;
   stats: Stats;
 }
 
@@ -65,14 +69,22 @@ export function toBuckets(trainings: TrainingWithTargets[], groupBy: GroupBy, ty
     key,
     label: bucketLabel(members[0].date, groupBy),
     trainings: members.length,
+    targets: members.flatMap((t) => t.targets).length,
     stats: calculateStats(members.flatMap((t) => t.targets), type),
+  }));
+}
+
+/** One point per target, to look inside a single training. */
+export function targetBuckets(training: TrainingWithTargets, type: TargetType): Bucket[] {
+  return training.targets.map((target, i) => ({
+    key: target.id, label: text.training.targetNumber(i + 1), trainings: 1, targets: 1, stats: calculateStats([target], type),
   }));
 }
 
 /** Trainings and shots per calendar month, months without training included. */
 export function monthlyActivity(trainings: TrainingWithTargets[]) {
   if (trainings.length === 0) return [];
-  const months: { key: string; label: string; trainings: number; shots: number }[] = [];
+  const months: { key: string; label: string; trainings: number; targets: number; shots: number }[] = [];
   const cursor = parseDay(`${trainings[0].date.slice(0, 7)}-01`);
   const last = trainings[trainings.length - 1].date.slice(0, 7);
   while (toDay(cursor).slice(0, 7) <= last) {
@@ -82,6 +94,7 @@ export function monthlyActivity(trainings: TrainingWithTargets[]) {
       key,
       label: formatMonth(cursor),
       trainings: members.length,
+      targets: members.flatMap((t) => t.targets).length,
       shots: members.flatMap((t) => t.targets).reduce((n, t) => n + t.shots.length + t.misses, 0),
     });
     cursor.setMonth(cursor.getMonth() + 1);

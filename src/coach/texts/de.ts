@@ -81,13 +81,13 @@ export const de: CoachTexts = {
     }),
     followThrough: () => ({
       title: "Zu früh abgesenkt",
-      why: "Entspannst du dich beim Schuss oder schaust schon nach dem Treffer, sinkt die Mündung.",
+      why: "Nach dem Auslösen steckt die Kugel noch einen Moment im Lauf. Entspannst du dich da schon, geht der Schuss mit nach unten.",
       example: "Bleib nach dem Schuss zwei Sekunden im Ziel. Das Loch läuft nicht weg.",
     }),
     breathing: () => ({
       title: "Beim Zielen geatmet",
       why: "Jeder Atemzug hebt und senkt die Waffe, die Schüsse verteilen sich nach oben und unten.",
-      example: "Ausatmen, Pause, Schuss. Luft wird knapp? Absetzen und neu anfangen.",
+      example: "Ausatmen, Luft anhalten, Schuss. Luft wird knapp? Absetzen und neu anfangen.",
     }),
     tired: () => ({
       title: "Arm und Schulter sind müde",
@@ -184,7 +184,7 @@ export const de: CoachTexts = {
     },
     followThrough: {
       title: "Nachhalten",
-      goal: "Hält die Waffe ruhig, bis die Kugel draußen ist.",
+      goal: "Hält die Waffe ruhig, bis die Kugel draußen ist, und zeigt dir, wohin der Schuss ging.",
       steps: [
         "Schieß und ziel 2 Sekunden weiter, als wäre nichts passiert.",
         "Merk dir, wo das Korn im Moment des Schusses stand.",
@@ -192,7 +192,7 @@ export const de: CoachTexts = {
         "Mach 6 Gruppen mit 5 Schuss, danach 20 Schuss zur Kontrolle.",
       ],
       example: "Zähl „einundzwanzig, zweiundzwanzig“, dann landen. Eulen bremsen auch nicht mitten im Flug.",
-      basis: "Lehrmaterial fürs Luftgewehr. Bei der Pistole gilt dasselbe Prinzip.",
+      basis: "Lehrmaterial für Pistole und Gewehr. Nach dem Lauf kannst du die Kugel nicht mehr lenken. Die 2 Sekunden sorgen dafür, dass du nicht schon vorher locker lässt.",
     },
     frontSight: {
       title: "Blick aufs Visier",
@@ -254,6 +254,19 @@ export const de: CoachTexts = {
       example: "Fünfmal abgesetzt und kein schlechter Schuss dabei? Ausgezeichnete Polizeiarbeit.",
       basis: "Lehrmaterial nennt etwa 4 bis 8 Sekunden fürs Abziehen. In einer Pistolenstudie reichten 2 bis 3 Sekunden Sicht für das beste Ergebnis.",
     },
+    breathing: {
+      title: "Doppelatmung",
+      goal: "Dein Atem hebt und senkt den Arm, und beim Schuss ist alles still.",
+      steps: [
+        "Atme tief in den Bauch ein und heb dabei die Waffe über die Scheibe.",
+        "Atme normal aus und senk sie bis zum oberen Scheibenrand. Kurz warten.",
+        "Atme noch einmal flach ein und langsam aus, die Waffe sinkt in deinen Haltebereich.",
+        "Halte die Luft an, zieh in 1 bis 4 Sekunden ab und bleib 2 Sekunden im Ziel. Mach das 10-mal ohne Schuss, dann 10-mal mit.",
+        "Atme danach 2- bis 3-mal kräftig durch. Beim Gewehr: 3 ruhige, immer flachere Atemzüge, dann Pause und Schuss.",
+      ],
+      example: "Spürst du Luftnot, war die Pause schon zu lang. Setz ab, bevor es so weit ist.",
+      basis: "Lehrmaterial aus Bayern und Baden-Württemberg. Die Atempause soll höchstens 10 Sekunden dauern. In einer kleinen Studie mit 20 Luftpistolenschützen half außerdem 4 Wochen Training der Atemmuskeln mit einem Gerät. Dieser Ablauf selbst wurde dort nicht getestet.",
+    },
     callShots: {
       title: "Schüsse ansagen",
       goal: "Du lernst zu spüren, wo der Schuss sitzt, bevor du das Loch siehst.",
@@ -264,7 +277,7 @@ export const de: CoachTexts = {
         "Scanne die Scheibe nach dem letzten Schuss und vergleiche.",
       ],
       example: "Du sagst Zehn, das Papier sagt Sieben rechts? Dann ist etwas passiert, das du nicht gesehen hast.",
-      basis: "Trainerpraxis aus einem US-Schießsportmagazin. Eine Studie, die die Wirkung misst, habe ich nicht gefunden.",
+      basis: "Lehrmaterial aus Bayern und Trainerpraxis aus den USA. Eine Studie, die die Wirkung misst, habe ich nicht gefunden.",
     },
   },
   hint: {
@@ -329,5 +342,5 @@ export const de: CoachTexts = {
   },
   back: "Zurück",
   steps: "So geht’s", goal: "Wofür?", basis: "Worauf ich mich stütze",
-  safety: "Sicherheit zuerst: nur auf dem Schießstand, Waffe entladen und geprüft, Lauf immer zur Scheibe.",
+  safety: "Beim Üben ohne Schuss gilt: nur auf dem Schießstand, Waffe entladen und geprüft, Lauf immer zur Scheibe.",
 };
