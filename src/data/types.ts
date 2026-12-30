@@ -11,6 +11,7 @@ export interface Training {
   createdAt: number;
   /** Example trainings can be removed again with one tap. */
   isExample?: boolean;
+  focus?: string; // coach: the exercise the shooter worked on
 }
 
 /** One sheet of paper. */
@@ -25,6 +26,7 @@ export interface Target {
   serialNumber: string;
   /** Straightened photo. Missing if the shots were tapped in by hand. */
   photo: Blob | null;
+  calls?: Shot[]; // coach: where the shooter expected the shots
 }
 
 export interface Gun {

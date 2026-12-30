@@ -1,0 +1,38 @@
+.coach-back { justify-self: start; margin: -8px 0 -4px -12px; }
+.coach-patterns { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.coach-patterns .target-card { height: 100%; align-content: start; }
+.coach-patterns .target-card > span { display: block; font-size: .9rem; font-weight: 700; line-height: 1.25; text-align: left; }
+.coach-exercises { display: grid; gap: 8px; }
+.coach-exercises button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left;
+  background: var(--card); border: 2px solid var(--card); border-radius: 18px; padding: 11px 13px;
+}
+.coach-exercises button[aria-current] { border-color: var(--gold); }
+.coach-exercises span { font-size: .92rem; color: var(--ink-2); }
+.coach-exercises strong { display: block; font-size: 1rem; color: var(--ink); }
+.coach-exercises svg { flex: none; }
+.coach-picture { position: relative; width: min(230px, 70%); margin: 0 auto; }
+.coach-picture > span {
+  position: absolute; left: 10px; bottom: 10px; background: #141f42; color: #fff; border-radius: 10px;
+  padding: 1px 10px; font-size: .84rem; font-weight: 700;
+}
+.coach-causes, .coach-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: step; }
+.coach-causes li { display: grid; gap: 6px; background: var(--card); border-radius: 18px; padding: 13px 15px; }
+.coach-steps li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; }
+.coach-steps li::before {
+  counter-increment: step; content: counter(step); display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 50%; background: var(--soft); font-weight: 800;
+}
+.coach-example { color: var(--ink-2); }
+.coach-example b { color: var(--ink); }
+.coach-sources { display: grid; }
+.coach-sources a { display: flex; align-items: center; min-height: 44px; color: var(--primary); font-weight: 700; overflow-wrap: anywhere; }
+.coach-check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; }
+.coach-check input { width: 24px; height: 24px; min-height: 0; flex: none; accent-color: var(--primary); }
+.coach-table th { position: static; }
+.coach-table th, .coach-table td { padding: 8px 5px; }
+.coach-better { font-weight: 800; }
+.coach-worse { font-weight: 800; }
+.coach-unclear { color: var(--ink-2); }
+.legend i.coach-called { background: none; border: 3px solid var(--gold); border-radius: 50%; }
+.legend i.coach-hit { background: var(--shot); border-radius: 50%; }

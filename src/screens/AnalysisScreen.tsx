@@ -15,6 +15,7 @@ import { Segmented } from "../components/Segmented.tsx";
 import { Sheet } from "../components/Sheet.tsx";
 import { AimMap } from "../components/AimMap.tsx";
 import { formatNumber, text } from "../language/language.ts";
+import { CoachAnalysis } from "../coach/index.tsx"; // coach
 
 type Topic = "score" | "aim" | "group" | "activity";
 
@@ -66,6 +67,7 @@ export function AnalysisScreen({ trainings }: { trainings: TrainingWithTargets[]
           {topic === "score" && <ScoreCharts buckets={buckets} total={total} />}
           {topic === "aim" && <AimCharts buckets={buckets} total={total} trainings={matching} type={type} />}
           {topic === "group" && <GroupCharts buckets={buckets} total={total} />}
+          {(topic === "aim" || topic === "group") && <CoachAnalysis trainings={matching} type={type} />}{/* coach */}
           {topic === "activity" && <ActivityCharts trainings={matching} total={total} type={type} />}
         </div>
       )}

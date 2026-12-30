@@ -11,13 +11,15 @@ import { Icon } from "../components/Icon.tsx";
 import { Sheet } from "../components/Sheet.tsx";
 import { ShotsPicture } from "../components/ShotsPicture.tsx";
 import { formatNumber, text } from "../language/language.ts";
+import { CoachHint, CoachTraining } from "../coach/index.tsx"; // coach
 
 interface Props {
   training: TrainingWithTargets | undefined;
+  trainings: TrainingWithTargets[];
   onAddTarget: (training: TrainingWithTargets) => void;
 }
 
-export function TrainingScreen({ training, onAddTarget }: Props) {
+export function TrainingScreen({ training, trainings, onAddTarget }: Props) {
   const guns = useGuns();
   const [isEditing, setIsEditing] = useState(false);
   useEffect(() => {
@@ -58,8 +60,12 @@ export function TrainingScreen({ training, onAddTarget }: Props) {
         <div>
           <section className="owl-card compact">
             <Owl mood={advice.mood} size={84} />
-            <div className="speech"><p>{advice.text}</p></div>
+            <div className="speech">
+              <p>{advice.text}</p>
+              <CoachHint trainings={trainings} type={type} training={training} />{/* coach */}
+            </div>
           </section>
+          <CoachTraining training={training} />{/* coach */}
           <h2>{text.training.targets}</h2>
           <ul className="target-grid">
             {training.targets.map((target, i) => {

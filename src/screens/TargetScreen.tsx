@@ -14,6 +14,7 @@ import { ShotEditor } from "../components/ShotEditor.tsx";
 import { Sheet } from "../components/Sheet.tsx";
 import { Confetti } from "../components/Confetti.tsx";
 import { formatNumber, text } from "../language/language.ts";
+import { CallNotice, callsForTarget, forgetCalls } from "../coach/index.tsx"; // coach
 
 interface Props {
   route: Extract<Route, { screen: "newTarget" | "editTarget" }>;
@@ -148,8 +149,10 @@ function TargetEditor({ type, file, existing, trainings, getTrainingId, onNextPh
         trainingId: existing?.trainingId ?? (await getTrainingId()),
         createdAt: existing?.createdAt ?? Date.now(),
         shots, misses, serialNumber: serialNumber.trim(), photo,
+        ...(existing ? { calls: existing.calls } : callsForTarget(type.id)), // coach
       };
       await db.targets.put(target);
+      if (target.calls && !existing) forgetCalls(); // coach
       // Asks the browser not to clean up our data when space gets low.
       void navigator.storage?.persist?.();
       if (existing) goBack();
@@ -259,6 +262,7 @@ function TargetEditor({ type, file, existing, trainings, getTrainingId, onNextPh
           </button>
         )}
 
+        {!existing && <CallNotice targetTypeId={type.id} found={shots.length} />}{/* coach */}
         {misses > 0 && (
           <p className="notice">
             <strong>{text.editor.missingTitle(shots.length, fired)}</strong> {text.editor.missingHint}

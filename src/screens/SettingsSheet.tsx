@@ -7,6 +7,7 @@ import { Sheet } from "../components/Sheet.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { Segmented } from "../components/Segmented.tsx";
 import { chooseLanguage, currentLanguage, locale, text, type Language } from "../language/language.ts";
+import { CoachSettings } from "../coach/index.tsx"; // coach
 
 export function SettingsSheet({ trainings, onClose }: { trainings: TrainingWithTargets[]; onClose: () => void }) {
   const settings = useSettings();
@@ -72,6 +73,8 @@ export function SettingsSheet({ trainings, onClose }: { trainings: TrainingWithT
         <input value={newGun} maxLength={40} aria-label={text.settings.newGun} placeholder={text.settings.newGunExample} onChange={(e) => setNewGun(e.target.value)} />
         <button className="button" disabled={!newGun.trim()}>{text.settings.addGun}</button>
       </form>
+
+      <CoachSettings />{/* coach */}
 
       <h3>{text.settings.yourData}</h3>
       <p className="hint">

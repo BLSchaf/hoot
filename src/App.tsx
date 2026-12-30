@@ -34,7 +34,7 @@ export function App() {
         {route.screen === "analysis" && <AnalysisScreen trainings={trainings} />}
         {route.screen === "training" && (
           <TrainingScreen
-            key={route.id} training={trainings.find((t) => t.id === route.id)}
+            key={route.id} training={trainings.find((t) => t.id === route.id)} trainings={trainings}
             onAddTarget={setScanFor}
           />
         )}

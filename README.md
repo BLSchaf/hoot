@@ -24,9 +24,22 @@ Everything runs and stays on your own device.
 | `src/data` | Database on the device, backup, CSV export, example data |
 | `src/stats` | Averages, group centre, lost points, filters, chart settings |
 | `src/owl` | Officer Hoot: drawing and what he says |
+| `src/coach` | Optional: Hoot as coach. Patterns, causes, exercises, focus and called shots |
 | `src/language` | All texts, one file per language. The app follows the phone, the settings can change it |
 | `src/screens` | One file per screen |
 | `src/components` | Building blocks used by the screens |
+
+## Hoot as coach, and how to remove him
+
+Everything about causes, exercises, focus and called shots is in `src/coach`. Start with `knowledge.ts`: it lists
+which picture has which causes and exercises, with sources. The words are in `src/coach/texts`, one file per language.
+Every shooter can switch the coach off in the settings.
+
+To take it out of the code for good:
+
+1. Delete `src/coach` and `tests/coach.test.ts`.
+2. Delete every line in `src` that is marked with `coach` (search for `// coach` and `{/* coach */}`).
+3. Run `npm test` and `npm run build`. Stored trainings stay valid, the extra fields are ignored.
 
 ## The way of a photo
 

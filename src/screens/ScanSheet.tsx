@@ -7,6 +7,7 @@ import { goTo } from "../router.ts";
 import { Sheet } from "../components/Sheet.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { text } from "../language/language.ts";
+import { CallShotsButton } from "../coach/index.tsx"; // coach
 
 interface Props {
   /** Set if the target is added to a certain training. */
@@ -68,6 +69,7 @@ export function ScanSheet({ training, onClose }: Props) {
           <Icon name="tap" /> {text.scan.byHand}
         </button>
       </div>
+      <CallShotsButton targetTypeId={typeId} />{/* coach */}
       <p className="hint">{text.scan.tip}</p>
       <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={(e) => start(e.target.files)} />
       <input ref={gallery} type="file" accept="image/*" multiple hidden onChange={(e) => start(e.target.files)} />
