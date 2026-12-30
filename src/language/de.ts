@@ -41,6 +41,7 @@ export const de: Texts = {
   home: {
     hello: (name) => (name ? `Hallo, ${name}!` : "Hallo!"),
     backUpNow: "Jetzt sichern",
+    openSchool: "Hoots Schießschule öffnen",
     firstTarget: "Deine erste Scheibe",
     firstTargetHint: "Tippe auf „Scan“ und fotografiere eine Scheibe. Ergebnisse, Trainings und Diagramme entstehen dann von selbst.",
     lookAround: "Mit Beispieldaten umsehen",

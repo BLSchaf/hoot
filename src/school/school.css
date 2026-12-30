@@ -1,0 +1,68 @@
+:root { --school-metal: #3a4461; --school-soft: #a3b0d0; }
+@media (prefers-color-scheme: dark) { :root { --school-metal: #8c9ac2; --school-soft: #5a6a96; } }
+
+.screen-school { max-width: 640px; }
+.screen-school:has(.save-bar) { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.school-space { width: 48px; }
+
+/* Overview */
+.school-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.school-list button {
+  display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 12px; width: 100%; min-height: 60px;
+  text-align: left; background: var(--card); border-radius: 18px; padding: 9px 14px 9px 11px;
+}
+.school-number { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--soft); font-weight: 800; }
+.school-number.done { background: var(--gold); color: #17203a; }
+.school-sheet { padding: 6px 16px; }
+.school-sheet[open], section.school-sheet { padding-block: 10px 16px; }
+.school-sheet > summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 750; cursor: pointer; }
+.school-sheet > summary::after { content: "+"; font-size: 1.5rem; color: var(--primary); }
+.school-sheet[open] > summary::after { content: "–"; }
+.school-sheet > * + * { margin-top: 12px; }
+.school-sheet > .school-points { margin-top: 12px; }
+.screen-school .full-message { min-height: 0; padding: 24px 0 8px; }
+
+/* Lesson */
+.school-progress { flex: 1; height: 14px; border-radius: 7px; background: var(--soft); overflow: hidden; }
+.school-progress i { display: block; height: 100%; border-radius: 7px; background: var(--gold); }
+.school-count { min-width: 44px; text-align: right; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.school-title { outline: none; }
+.school-picture { display: block; width: 100%; background: var(--card); border-radius: 28px; }
+.school-label { font: 700 12.5px "Nunito Variable", sans-serif; fill: var(--ink); }
+.school-badge, .school-on-bar, .school-ten { text-anchor: middle; dominant-baseline: central; font-family: "Nunito Variable", sans-serif; }
+.school-badge { font-size: 14px; font-weight: 800; fill: #17203a; }
+.school-on-bar { font-size: 13px; font-weight: 800; fill: #fff; }
+.school-ten { font-size: 3.4px; font-weight: 700; fill: #fff; }
+.school-target { margin: 0; display: grid; justify-items: center; gap: 8px; font-weight: 750; }
+.school-target > div { width: min(270px, 80%); }
+.school-points { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: point; }
+.school-points li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; font-size: 1.05rem; }
+.school-points li::before {
+  counter-increment: point; content: counter(point); display: grid; place-items: center; width: 32px; height: 32px;
+  border-radius: 50%; background: var(--gold); color: #17203a; font-weight: 800;
+}
+.school-more { display: grid; gap: 12px; }
+.school-sources a { display: flex; align-items: center; min-height: 44px; color: var(--primary); font-weight: 700; overflow-wrap: anywhere; }
+.school-quiz { display: grid; gap: 10px; padding: 18px; }
+.school-quiz .button { justify-content: space-between; text-align: left; }
+.school-quiz [data-result="right"] { background: #1f9d6b; color: #fff; }
+.school-quiz [data-result="wrong"] { background: #c22f3d; color: #fff; }
+.school-quiz p[aria-live] { min-height: 1.5em; }
+.school-bar { grid-template-columns: 1fr 1.6fr; justify-content: center; }
+.school-game { display: grid; gap: 12px; padding: 16px; }
+.school-game .button { justify-self: center; }
+.school-game-pictures { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.school-game input { padding: 0; border: 0; background: none; min-height: 44px; accent-color: var(--primary); }
+
+/* Hoot on the home screen is a button too */
+.owl-button { border-radius: 30px; transition: transform .12s; }
+@media (max-width: 400px) { .owl-button .owl { width: 96px; height: 101px; } .owl-card .speech .button { padding-inline: 11px; } }
+.owl-button:active { transform: scale(.95); }
+
+/* Things that move. Without support for a path the dot stays away. */
+.school-float { animation: school-float 5s ease-in-out infinite; }
+@keyframes school-float { 20% { transform: translate(15px, -4px); } 45% { transform: translate(-13px, 3px); } 70% { transform: translate(8px, 5px); } 85% { transform: translate(-7px, -4px); } }
+.school-breath { offset-rotate: 0deg; animation: school-breath 11s linear infinite; }
+@keyframes school-breath { from { offset-distance: 0%; } 88%, to { offset-distance: 100%; } }
+@supports not (offset-path: path("M0 0 H1")) { .school-breath { display: none; } }
+@media (prefers-reduced-motion: reduce) { .school-breath { offset-distance: 100%; } }

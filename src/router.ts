@@ -7,6 +7,7 @@ import { useSyncExternalStore } from "react";
 export type Route =
   | { screen: "home" }
   | { screen: "analysis"; trainingId: string | null }
+  | { screen: "school"; lesson: string | null }
   | { screen: "training"; id: string }
   | { screen: "editTarget"; id: string }
   | { screen: "newTarget"; fromPhoto: boolean; targetTypeId: string; gunId: string | null; trainingId: string | null };
@@ -27,6 +28,7 @@ export function parse(hash: string): Route {
   const [name, id] = path.split("/");
   const params = new URLSearchParams(query);
   if (name === "analysis") return { screen: "analysis", trainingId: params.get("training") };
+  if (name === "school") return { screen: "school", lesson: id ?? null };
   if (name === "training" && id) return { screen: "training", id };
   if (name === "target" && id === "new") {
     return {

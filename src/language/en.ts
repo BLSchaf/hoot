@@ -40,6 +40,7 @@ export const en = {
 
   home: {
     hello: (name: string) => (name ? `Hello, ${name}!` : "Hello!"),
+    openSchool: "Open Hoot’s shooting school",
     backUpNow: "Back up now",
     firstTarget: "Your first target",
     firstTargetHint: "Tap “Scan” and photograph a target. The scores, trainings and charts follow by themselves.",

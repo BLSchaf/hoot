@@ -16,6 +16,8 @@ const PATHS = {
   filter: "M4 6 H20 M7 12 H17 M10 18 H14",
   table: "M4 5.5 H20 V18.5 H4 Z M4 10 H20 M4 14.2 H20 M10 5.5 V18.5",
   next: "M9.5 5 L16.5 12 L9.5 19",
+  check: "M5 12.5 L10 17.5 L19 7",
+  school: "M12 5 L22 10 L12 15 L2 10 Z M6 12.2 V17 C9 19.6 15 19.6 18 17 V12.2 M22 10 V15",
   download: "M12 4 V15 M7.5 11 L12 15.5 L16.5 11 M5 20 H19",
   upload: "M12 16 V5 M7.5 9 L12 4.5 L16.5 9 M5 20 H19",
 } as const;

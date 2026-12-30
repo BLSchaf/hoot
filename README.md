@@ -25,6 +25,7 @@ Everything runs and stays on your own device.
 | `src/stats` | Averages, group centre, lost points, filters, chart settings |
 | `src/owl` | Officer Hoot: drawing and what he says |
 | `src/coach` | Optional: Hoot as coach. Patterns, causes, exercises, focus and called shots |
+| `src/school` | Hoot's shooting school: lessons with sources (`lessons.ts`), words (`texts`), drawings (`pictures.tsx`) |
 | `src/language` | All texts, one file per language. The app follows the phone, the settings can change it |
 | `src/screens` | One file per screen |
 | `src/components` | Building blocks used by the screens |

@@ -11,6 +11,7 @@ import { Owl } from "../owl/Owl.tsx";
 import { goTo } from "../router.ts";
 import { Icon } from "../components/Icon.tsx";
 import { ShotsPicture } from "../components/ShotsPicture.tsx";
+import { SchoolButton } from "../school/SchoolScreen.tsx";
 import { SettingsSheet } from "./SettingsSheet.tsx";
 import { formatNumber, locale, text } from "../language/language.ts";
 
@@ -33,12 +34,13 @@ export function HomeScreen({ trainings }: { trainings: TrainingWithTargets[] }) 
       </header>
 
       <section className="owl-card">
-        <Owl mood={advice.mood} size={124} />
+        <button className="owl-button" onClick={() => goTo("/school")} aria-label={text.home.openSchool}><Owl mood={advice.mood} size={124} /></button>
         <div className="speech">
           <p>{advice.text}</p>
           {advice.action === "backup" && (
             <button className="button small" onClick={downloadBackup}><Icon name="download" size={18} /> {text.home.backUpNow}</button>
           )}
+          <SchoolButton />
         </div>
       </section>
 

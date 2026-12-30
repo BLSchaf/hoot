@@ -7,6 +7,7 @@ import { HomeScreen } from "./screens/HomeScreen.tsx";
 import { AnalysisScreen } from "./screens/AnalysisScreen.tsx";
 import { TrainingScreen } from "./screens/TrainingScreen.tsx";
 import { TargetScreen } from "./screens/TargetScreen.tsx";
+import { SchoolScreen } from "./school/SchoolScreen.tsx";
 import { ScanSheet } from "./screens/ScanSheet.tsx";
 import { currentLanguage, onLanguageChange, text } from "./language/language.ts";
 
@@ -27,11 +28,13 @@ export function App() {
   if (!trainings) return null; // the database answers within milliseconds
 
   const isEditor = route.screen === "newTarget" || route.screen === "editTarget";
+  const isLesson = route.screen === "school" && route.lesson !== null;
   return (
     <>
       <main className={`screen screen-${route.screen}`}>
         {route.screen === "home" && <HomeScreen trainings={trainings} />}
         {route.screen === "analysis" && <AnalysisScreen trainings={trainings} trainingId={route.trainingId} />}
+        {route.screen === "school" && <SchoolScreen lesson={route.lesson} />}
         {route.screen === "training" && (
           <TrainingScreen
             key={route.id} training={trainings.find((t) => t.id === route.id)} trainings={trainings}
@@ -42,7 +45,7 @@ export function App() {
           <TargetScreen key={address} route={route} trainings={trainings} onScanNext={() => setScanFor("today")} />
         )}
       </main>
-      {!isEditor && (
+      {!isEditor && !isLesson && (
         <nav className="bottom-bar" aria-label={text.common.mainMenu}>
           <NavButton icon="home" label={text.common.home} path="/" active={route.screen === "home"} />
           <button className="scan-button" onClick={() => setScanFor("today")}>
