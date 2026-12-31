@@ -250,7 +250,7 @@ export const de: Texts = {
   offset: { right: "rechts", left: "links", high: "hoch", low: "tief" },
 
   owl: {
-    welcome: "Schuhu! Ich bin Wachtmeister Hoot. Zeig mir eine Scheibe und ich untersuche jedes einzelne Loch.",
+    welcome: "Schuhu! Ich bin Wachtmeister Hoot. Zeig mir eine Scheibe und ich untersuche sie.",
     backup: "Deine Trainings gibt es nur auf diesem Gerät. Lass uns die Beweise mit einer Sicherung schützen!",
     tooFewShots: "Noch ein paar Schüsse, dann weiß ich, wo sich deine Ringe verstecken.",
     aim: (offset, lost) =>

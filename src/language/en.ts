@@ -252,7 +252,7 @@ export const en = {
   offset: { right: "right", left: "left", high: "high", low: "low" },
 
   owl: {
-    welcome: "Hoot! I'm Officer Hoot. Show me a target and I'll investigate every single hole.",
+    welcome: "Hoot! I'm Officer Hoot. Show me a target and I'll investigate it.",
     backup: "Your trainings exist only on this device. Let's secure the evidence with a backup!",
     tooFewShots: "A few more shots and I can tell you where your points are hiding.",
     aim: (offset: string, lost: string) =>
