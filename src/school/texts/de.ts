@@ -38,7 +38,7 @@ export const de: SchoolTexts = {
     describe: {
       safety: "Die Pistole zeigt zum Kugelfang",
       target: "Ein Loch, das die Linie der 10 berührt",
-      stance: "Seitlicher Stand, von oben und von hinten gesehen",
+      stance: "Seitlicher Stand, von oben und von vorn gesehen",
       grip: "Pistole mit vier nummerierten Stellen",
       zero: "Wer die Füße versetzt, dreht den Arm auf die Scheibe",
       hold: "Das Visier schwebt in einem Bereich unter dem Schwarzen",
@@ -49,7 +49,7 @@ export const de: SchoolTexts = {
       read: "Eine enge Gruppe rechts oberhalb der Mitte",
       start: "Weiße Rückseite der Scheibe mit einer Gruppe",
     },
-    muzzle: "Mündung", backstop: "Kugelfang", touches: "berührt die Linie: 10", fromAbove: "von oben", fromBehind: "von hinten",
+    muzzle: "Mündung", backstop: "Kugelfang", touches: "berührt die Linie: 10", fromAbove: "von oben", fromFront: "von vorn",
     wrong: "daneben", right: "passt", feet: "Füße versetzen",
     breath: ["einatmen", "ausatmen", "flach ein, langsam aus", "halten + Schuss"], tooShort: "Spitze", middle: "Mitte", tooDeep: "Gelenk",
     release: "Schuss bricht", leaves: "Kugel ist draußen", stay: "2 Sekunden im Ziel bleiben", shoot: "schießen", lowerNow: "absetzen", seconds: "s", groupCentre: "Mitte der Gruppe",

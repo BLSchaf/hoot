@@ -125,19 +125,78 @@ function TargetPicture({ label, note, group = false }: { label: string; note: st
   );
 }
 
-/** Right-handed shooter from above. The target is on the right, the toes point up. */
+const SKIN = "#d9a066";
+const SKIN_LINE = "#a9713f";
+const HAIR = "#5b3a26";
+
+/**
+ * Right-handed shooter from above. The target is on the left, as in the view from the front.
+ * The body is opened by 20 degrees towards the target, most shooters stand 0 to 30 degrees open.
+ */
 function FromAbove({ turn = 0 }: { turn?: number }) {
   return (
-    <g transform={`rotate(${turn})`}>
-      <g fill="var(--school-soft)" transform="scale(1 -1)">
-        <rect x="-38" y="-10" width="16" height="42" rx="8" transform="rotate(8 -30 10)" />
-        <rect x="20" y="-10" width="16" height="42" rx="8" transform="rotate(-8 28 10)" />
+    <g transform={`rotate(${180 + turn})`} strokeLinecap="round" strokeLinejoin="round">
+      <g transform="translate(0 -10) rotate(20)">
+        {[{ x: -24, toeOut: -10 }, { x: 24, toeOut: 10 }].map(({ x, toeOut }) => (
+          <g key={x} transform={`translate(${x} 0) rotate(${toeOut})`}>
+            <path d="M-8 6 V-24 C-8 -40 8 -40 8 -24 V6 Z" fill="var(--school-metal)" />
+            <path d="M-4 -22 H4 M-4 -17 H4" stroke="var(--school-soft)" strokeWidth="2" />
+          </g>
+        ))}
+        {/* Free arm: the hand is in the front pocket */}
+        <path d="M-35 0 L-46 -3 L-34 -15" fill="none" stroke="var(--primary-deep)" strokeWidth="11" />
       </g>
-      <path d="M34 0 H92" stroke="#d9a066" strokeWidth="11" strokeLinecap="round" />
-      <rect x="90" y="-4" width="30" height="8" rx="2" fill="var(--school-metal)" />
-      <ellipse rx="44" ry="17" fill="var(--primary)" />
-      <circle r="14" fill="#8a5a3b" />
-      <path d="M12 -5 L19 0 L12 5 Z" fill="#d9a066" />
+      {/* Shoulder, arm and pistol form one line to the target */}
+      <path d="M62 0 H90" stroke={SKIN} strokeWidth="9" />
+      <path d="M30 0 H64" stroke="var(--primary-deep)" strokeWidth="14" />
+      <rect x="84" y="-9" width="20" height="18" rx="8" fill={SKIN} />
+      <path d="M92 -8 V-4 M98 -8 V-4" stroke={SKIN_LINE} strokeWidth="1.5" />
+      <rect x="88" y="-3.5" width="36" height="7" rx="2" fill="var(--school-metal)" />
+      <path d="M-42 0 C-42 -12 -24 -15 0 -15 S42 -11 42 0 S24 16 0 16 S-42 12 -42 0 Z" fill="var(--primary)" transform="translate(0 -10) rotate(20)" />
+      {/* The head is turned towards the target */}
+      <g transform="translate(0 -5)">
+        <path d="M12 -4 L20 0 L12 4 Z" fill={SKIN} stroke={SKIN} strokeWidth="2" />
+        <ellipse cx="2" rx="14" ry="12" fill={SKIN} />
+        <ellipse cy="-12" cx="1" rx="3.5" ry="2.5" fill={SKIN} />
+        <ellipse cy="12" cx="1" rx="3.5" ry="2.5" fill={SKIN} />
+        <path d="M9 -10 C5 -14 -15 -14 -15 0 S5 14 9 10 C12 5 12 -5 9 -10 Z" fill={HAIR} />
+      </g>
+    </g>
+  );
+}
+
+/** The same shooter from the front. The head is turned to the target, so it is seen from the side. */
+function FromFront() {
+  return (
+    <g transform="scale(-1 1)" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M-13 98 H13 L20 152 H8 L0 114 L-8 152 H-20 Z" fill="var(--school-metal)" stroke="var(--school-metal)" strokeWidth="3" />
+      {/* Shoes with the toes towards the viewer */}
+      <path d="M-20 153 C-25 165 -8 166 -8 153 Z M20 153 C25 165 8 166 8 153 Z" fill={HAIR} stroke={HAIR} strokeWidth="2" />
+      <path d="M-17 155 H-11 M11 155 H17" stroke="#fff" strokeWidth="1.5" />
+      <path d="M-5 38 H5 V54 H-5 Z" fill={SKIN} />
+      {/* Pistol, hand and shooting arm */}
+      <path d="M46 44 H63 V48 H54 L52 57 H46 Z" fill="var(--school-metal)" stroke="var(--school-metal)" strokeWidth="1.5" />
+      <path d="M34 54 H47" stroke={SKIN} strokeWidth="7" />
+      <path d="M47 50 L52 51 M47 54 L51 55" stroke={SKIN} strokeWidth="4" />
+      <path d="M12 54.5 H35" stroke="var(--primary-deep)" strokeWidth="11" />
+      <path d="M-6 50 H6 C13 51 18 54 18 61 L14 80 V96 H-14 V80 L-18 61 C-18 54 -13 51 -6 50 Z" fill="var(--primary)" />
+      {/* Neckline, belt with buckle and fly show that this is the front */}
+      <path d="M-6 50 L0 58 L6 50 Z" fill={SKIN} />
+      <path d="M-7 50 L0 59 L7 50" fill="none" stroke="var(--card)" strokeWidth="2" />
+      <path d="M-14 97 H14" stroke={HAIR} strokeWidth="4" strokeLinecap="butt" />
+      <rect x="-3" y="94.5" width="6" height="5" rx="1" fill="var(--gold)" />
+      <path d="M0 101 V110 M8 101 L14 107" fill="none" stroke="var(--school-soft)" strokeWidth="1.5" />
+      {/* Free arm: the hand disappears in the front pocket */}
+      <path d="M-20 92 L-11 105" stroke={SKIN} strokeWidth="7" />
+      <path d="M-15 109 L-4 101 L-4 112 L-13 117 Z" fill="var(--school-metal)" />
+      <path d="M-15 109 L-5 102" stroke="var(--school-soft)" strokeWidth="2" />
+      <path d="M-14 59 L-27 78 L-20 91" fill="none" stroke="var(--primary-deep)" strokeWidth="9" />
+      <g transform="translate(0 7)">
+        <path d="M-9 30 C-9 20 10 19 11 29 L14 35 L11 36 V41 C11 44 6 45 2 44 L-5 42 Z" fill={SKIN} />
+        <path d="M11 27 C10 15 -12 14 -13 29 C-13 37 -9 42 -5 43 C-3 40 -2 38 -2 34 L3 28 Z" fill={HAIR} />
+        <ellipse cx="0" cy="34" rx="2.5" ry="3.5" fill={SKIN} stroke={SKIN_LINE} />
+        <circle cx="8" cy="31.5" r="1.2" fill="#17203a" />
+      </g>
     </g>
   );
 }
@@ -146,39 +205,49 @@ function Stance() {
   const words = schoolText().pictures;
   return (
     <>
-      <g transform="translate(56 92)"><FromAbove /></g>
-      <path d="M180 92 H192" stroke="var(--school-soft)" strokeWidth="3" strokeDasharray="4 4" />
-      <BullFromSide x={196} y={92} />
-      <Label x={90} y={24}>{words.fromAbove}</Label>
-      <path d="M216 14 V166" stroke="var(--line)" strokeWidth="3" />
-      <g transform="translate(250 0)" strokeLinecap="round" strokeLinejoin="round" fill="none">
-        <path d="M-8 104 L-13 154 H-19 M8 104 L13 154 H19" stroke="var(--school-metal)" strokeWidth="11" />
-        <path d="M0 62 V100" stroke="var(--primary)" strokeWidth="28" />
-        <path d="M-12 58 L-23 78 L-9 96" stroke="var(--primary-deep)" strokeWidth="9" />
-        <path d="M12 57 H42" stroke="#d9a066" strokeWidth="9" />
-        <path d="M43 52 H58" stroke="var(--school-metal)" strokeWidth="6" />
-        <circle cy="34" r="12" fill="#8a5a3b" />
-      </g>
-      <Label x={266} y={16}>{words.fromBehind}</Label>
+      <g transform="translate(152 86)"><FromAbove /></g>
+      <path d="M24 86 H16" stroke="var(--school-soft)" strokeWidth="3" strokeDasharray="4 4" />
+      <BullFromSide x={6} y={86} />
+      <Label x={112} y={24}>{words.fromAbove}</Label>
+      <path d="M213 14 V166" stroke="var(--line)" strokeWidth="3" />
+      <g transform="translate(284 2)"><FromFront /></g>
+      <Label x={268} y={16}>{words.fromFront}</Label>
     </>
   );
 }
 
+/** Seen from the left, because only there the thumb and the fingertips are visible. The muzzle is on the left. */
 function Grip() {
   return (
-    <g transform="translate(34 22) scale(1.25)">
-      <Pistol />
-      {/* Middle finger and thumb lie on the grip */}
-      <g stroke="#d9a066" strokeWidth="11" strokeLinecap="round" fill="none">
-        <path d="M20 44 C32 38 42 38 54 41" />
-        <path d="M24 62 H54 M21 75 H51 M18 88 H47" />
+    <>
+      <g transform="translate(236 24) scale(-1.15 1.15)" strokeLinecap="round" strokeLinejoin="round">
+        {/* Forearm and palm behind the grip */}
+        <path d="M-90 66 L-34 54 C-20 50 -8 38 6 35 C18 32 30 36 34 46 V94 H14 C2 98 -10 94 -20 88 L-90 104 Z" fill={SKIN} />
+        <path d="M-90 60 L-52 52 L-46 100 L-90 110 Z" fill="var(--primary)" />
+        {/* The index finger comes down from the far side and lies in front of the trigger */}
+        <path d="M36 36 L66 54 L84 60" fill="none" stroke={SKIN_LINE} strokeWidth="13" />
+        <path d="M36 36 L66 54 L84 60" fill="none" stroke={SKIN} strokeWidth="11" />
+        <Pistol />
+        {/* Middle, ring and little finger reach around the front of the grip */}
+        {[{ y: 65, from: 58, to: 25 }, { y: 77.5, from: 55, to: 23 }, { y: 89.5, from: 51, to: 22 }].map(({ y, from, to }) => (
+          <g key={y}>
+            <path d={`M${from} ${y} H${to}`} stroke={SKIN_LINE} strokeWidth="13" />
+            <path d={`M${from} ${y} H${to}`} stroke={SKIN} strokeWidth="11" />
+            <path d={`M${to - 1} ${y} H${to + 3}`} stroke="#f0c79a" strokeWidth="5.5" />
+          </g>
+        ))}
+        {/* The thumb lies along the side */}
+        <path d="M-8 46 C2 35 12 37 24 37 C34 36 44 34 54 33 C63 32 65 43 57 46 C47 49 40 49 32 51 C22 54 14 60 6 72 Z" fill={SKIN} />
+        <path d="M14 37 C18 37 34 36 54 33 C63 32 65 43 57 46 C47 49 40 49 32 51 C22 54 16 58 11 65" fill="none" stroke={SKIN_LINE} strokeWidth="1.5" />
+        <path d="M34 39 C35.5 41 35.5 43 35 45 M37.5 39 C39 41 39 43 38.5 45" fill="none" stroke={SKIN_LINE} strokeWidth="1.2" />
+        <ellipse cx="55" cy="38" rx="4.5" ry="2.8" transform="rotate(-9 55 38)" fill="#f0c79a" />
       </g>
-      <Badge x={4} y={40}>1</Badge>
-      <Badge x={64} y={88}>2</Badge>
-      <Badge x={46} y={8}>3</Badge>
-      <Badge x={104} y={70}>4</Badge>
-      <path d="M62 80 L56 66 M46 19 L42 34 M94 66 L82 60" stroke="var(--gold)" strokeWidth="2.5" />
-    </g>
+      <path d="M247 38 L234 68 M150 128 L172 101 M190 24 L186 70 M118 122 L137 95" stroke="var(--gold)" strokeWidth="3" />
+      <Badge x={251} y={32}>1</Badge>
+      <Badge x={146} y={136}>2</Badge>
+      <Badge x={190} y={20}>3</Badge>
+      <Badge x={112} y={126}>4</Badge>
+    </>
   );
 }
 
@@ -186,20 +255,22 @@ function Zero() {
   const words = schoolText().pictures;
   return (
     <>
-      {[{ y: 52, turn: -14, good: false }, { y: 138, turn: 0, good: true }].map(({ y, turn, good }) => (
+      {[{ y: 45, turn: 12, good: false }, { y: 122, turn: 0, good: true }].map(({ y, turn, good }) => (
         <g key={y}>
-          <g transform={`translate(58 ${y})`}><FromAbove turn={turn} /></g>
+          <g transform={`translate(262 ${y})`}><FromAbove turn={turn} /></g>
           <path
-            d={good ? `M184 ${y} H246` : `M180 ${y - 31} L246 ${y - 47}`}
+            d={good ? `M134 ${y} H74` : `M136 ${y - 27} L74 ${y - 40}`}
             stroke={good ? "#1f9d6b" : "#c22f3d"} strokeWidth="3" strokeDasharray="6 5"
           />
-          <g transform={`translate(250 ${y}) scale(1 .8)`}><BullFromSide x={0} y={0} /></g>
-          <Mark x={290} y={y - 8} good={good} />
-          <Label x={316} y={y + 20} anchor="end">{good ? words.right : words.wrong}</Label>
+          <g transform={`translate(62 ${y}) scale(1 .8)`}><BullFromSide x={0} y={0} /></g>
+          <Mark x={30} y={y - 8} good={good} />
+          <Label x={4} y={y + 20} anchor="start">{good ? words.right : words.wrong}</Label>
         </g>
       ))}
-      <path d="M14 78 C2 92 2 100 12 112 M4 110 L13 113 L15 103" fill="none" stroke="var(--gold)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      <Label x={104} y={99}>{words.feet}</Label>
+      {/* The way the shooter has to turn: anticlockwise */}
+      <path d="M208 74 A14 14 0 0 0 207 102" fill="none" stroke="var(--gold)" strokeWidth="4" strokeLinecap="round" />
+      <path d="M206 95.5 V108.5 L215 102 Z" fill="var(--gold)" stroke="var(--gold)" strokeWidth="2" strokeLinejoin="round" />
+      <Label x={134} y={92}>{words.feet}</Label>
     </>
   );
 }

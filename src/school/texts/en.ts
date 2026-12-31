@@ -37,7 +37,7 @@ export interface SchoolTexts {
   scope: string;
   pictures: {
     describe: Record<Exclude<LessonId, "sights">, string>;
-    muzzle: string; backstop: string; touches: string; fromAbove: string; fromBehind: string;
+    muzzle: string; backstop: string; touches: string; fromAbove: string; fromFront: string;
     wrong: string; right: string; feet: string;
     breath: string[]; tooShort: string; middle: string; tooDeep: string;
     release: string; leaves: string; stay: string; shoot: string; lowerNow: string; seconds: string; groupCentre: string;
@@ -84,7 +84,7 @@ export const en: SchoolTexts = {
     describe: {
       safety: "The pistol points at the backstop",
       target: "A hole that touches the line of the 10",
-      stance: "Side-on stance, seen from above and from behind",
+      stance: "Side-on stance, seen from above and from the front",
       grip: "Pistol with four numbered spots",
       zero: "Moving the feet turns the arm onto the target",
       hold: "The sights float in an area below the black",
@@ -95,7 +95,7 @@ export const en: SchoolTexts = {
       read: "A tight group to the upper right of the centre",
       start: "White back of the target with a group",
     },
-    muzzle: "Muzzle", backstop: "Backstop", touches: "touches the line: 10", fromAbove: "from above", fromBehind: "from behind",
+    muzzle: "Muzzle", backstop: "Backstop", touches: "touches the line: 10", fromAbove: "from above", fromFront: "from the front",
     wrong: "next to it", right: "on target", feet: "move your feet",
     breath: ["breathe in", "breathe out", "lightly in, slowly out", "hold + shot"], tooShort: "tip", middle: "middle", tooDeep: "joint",
     release: "Trigger breaks", leaves: "Pellet is out", stay: "stay on target for 2 seconds", shoot: "shoot", lowerNow: "lower the gun", seconds: "s", groupCentre: "centre of the group",
