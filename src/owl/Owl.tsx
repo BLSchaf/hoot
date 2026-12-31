@@ -72,6 +72,8 @@ function Face({ mood }: { mood: OwlMood }) {
       {/* Light mask around the eyes */}
       <circle cx="68" cy="100" r="35" fill="#ffe9cc" />
       <circle cx="132" cy="100" r="35" fill="#ffe9cc" />
+      {/* Closes the gap between mask and belly, which looked like a beard */}
+      <path d="M100 108 L112 128 H88 Z" fill="#ffe9cc" />
       <Eye x={71} mood={mood} />
       <Eye x={129} mood={mood} />
       <ellipse cx="45" cy="122" rx="10" ry="6.5" fill="#ff9f9f" opacity=".75" />

@@ -8,6 +8,7 @@
     <path d="M100 126 C134 126 146 146 143 164 C140 183 122 190 100 190 C78 190 60 183 57 164 C54 146 66 126 100 126 Z" fill="#ffe9cc"/>
     <path d="M94 133 h12 l-3 8 h-6 Z M97 141 h6 l5 22 -8 9 -8 -9 Z" fill="#24376f"/>
     <circle cx="68" cy="100" r="35" fill="#ffe9cc"/><circle cx="132" cy="100" r="35" fill="#ffe9cc"/>
+    <path d="M100 108 L112 128 H88 Z" fill="#ffe9cc"/>
     <circle cx="71" cy="100" r="21" fill="#2a2036"/><circle cx="78" cy="92" r="7.5" fill="#fff"/><circle cx="64" cy="108" r="4" fill="#fff"/>
     <circle cx="129" cy="100" r="21" fill="#2a2036"/><circle cx="136" cy="92" r="7.5" fill="#fff"/><circle cx="122" cy="108" r="4" fill="#fff"/>
     <ellipse cx="45" cy="122" rx="10" ry="6.5" fill="#ff9f9f" opacity=".75"/><ellipse cx="155" cy="122" rx="10" ry="6.5" fill="#ff9f9f" opacity=".75"/>
